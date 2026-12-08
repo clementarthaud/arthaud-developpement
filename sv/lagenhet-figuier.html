@@ -98,20 +98,42 @@
 
   <main class="lot-page" data-lot-page="JDS-FIGUIER">
 
-    <section class="lot-page__head">
+    <section class="lot-page__head lot-page__head--compact">
       <div class="container">
         <nav class="lot-page__breadcrumb" aria-label="Sökväg">
           <a href="/sv/">Hem</a> › <a href="/sv/operations.html">Les Jardins de Sade</a> › <span aria-current="page">Figuier</span>
         </nav>
-        <span class="eyebrow">Les Jardins de Sade · 21/23 rue Sade · Gamla stan i Antibes</span>
-        <h1>Figuier — lägenhet med 4 rum och kök till salu i gamla stan i Antibes</h1>
-        <p class="statut statut--disponible">Ledig</p>
-        <p class="lot-page__price">1 095 000 € <small>inkl. mäklararvode</small></p>
-        <span class="lot-card__type">4 rum och kök · 3 sovrum · 3 duschrum · 3 trappor upp</span>
       </div>
     </section>
 
-    <section>
+    <section class="lot-hero">
+      <div class="container lot-hero__grid">
+          <figure class="lot-hero__media">
+            <button type="button" class="lot-hero__btn" data-view-idx="0">
+              <img src="/assets/img/sade/3d/figuier-salon-1200.webp" srcset="/assets/img/sade/3d/figuier-salon-800.webp 800w, /assets/img/sade/3d/figuier-salon-1200.webp 1200w"
+                   sizes="(max-width: 880px) 100vw, (max-width: 1280px) 56vw, 700px"
+                   width="800" height="597" alt="3D-vy — Vardagsrum och matsal"
+                   class="img-settle" fetchpriority="high" decoding="async">
+              <span class="fiche-3d__tag">3D-vy</span>
+            </button>
+            <figcaption>Vardagsrum och matsal</figcaption>
+          </figure>
+        <div class="lot-hero__panel">
+          <span class="eyebrow">Les Jardins de Sade · 21/23 rue Sade · Gamla stan i Antibes</span>
+          <h1>Figuier — lägenhet med 4 rum och kök till salu i gamla stan i Antibes</h1>
+          <p class="statut statut--disponible">Ledig</p>
+          <p class="lot-page__price">1 095 000 € <small>inkl. mäklararvode</small></p>
+          <span class="lot-card__type">4 rum och kök · 3 sovrum · 3 duschrum · 3 trappor upp</span>
+          <div class="lot-page__ctas">
+            <a class="btn btn--primary" href="/sv/contact.html?ref=JDS-FIGUIER">Beställ prospektet</a>
+              <a class="btn btn--outline" href="/sv/contact.html?ref=JDS-FIGUIER">Visning efter överenskommelse</a>
+          </div>
+          <p class="lot-hero__planlink"><button type="button">Förstora planritningen</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lot-page__content">
       <div class="container lot-page__grid">
         <div class="lot-page__main">
           <p class="lot-detail__intro">Lägenheten Figuier — medelhavsatmosfär i jordnära toner. Rymlig lägenhet med tre sovrum tre trappor upp i Les Jardins de Sade: vardagsrum på 39 m², tre sovrum med varsitt duschrum, utsikt över takåsarna i gamla stan i Antibes.</p>
@@ -133,15 +155,7 @@
             </div>
           <div class="fiche-3d-grid">
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
-                <img src="/assets/img/sade/3d/figuier-salon-800.webp" srcset="/assets/img/sade/3d/figuier-salon-800.webp 800w, /assets/img/sade/3d/figuier-salon-1200.webp 1200w" sizes="(max-width: 640px) 92vw, 400px"
-                     width="800" height="597" alt="3D-vy — Vardagsrum och matsal" loading="lazy" decoding="async">
-                <span class="fiche-3d__tag">3D-vy</span>
-              </button>
-              <figcaption>Vardagsrum och matsal</figcaption>
-            </figure>
-            <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="1">
                 <img src="/assets/img/sade/3d/figuier-salon-tv-800.webp" srcset="/assets/img/sade/3d/figuier-salon-tv-800.webp 800w, /assets/img/sade/3d/figuier-salon-tv-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-vy — Salong" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -149,7 +163,7 @@
               <figcaption>Salong</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="2">
                 <img src="/assets/img/sade/3d/figuier-cuisine-800.webp" srcset="/assets/img/sade/3d/figuier-cuisine-800.webp 800w, /assets/img/sade/3d/figuier-cuisine-1200.webp 1200w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="597" alt="3D-vy — Kök och matsal" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -157,7 +171,7 @@
               <figcaption>Kök och matsal</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="3">
                 <img src="/assets/img/sade/3d/figuier-entree-800.webp" srcset="/assets/img/sade/3d/figuier-entree-800.webp 800w, /assets/img/sade/3d/figuier-entree-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-vy — Entré med fönsterbänk" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -165,7 +179,7 @@
               <figcaption>Entré med fönsterbänk</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="4">
                 <img src="/assets/img/sade/3d/figuier-chambre-1-800.webp" srcset="/assets/img/sade/3d/figuier-chambre-1-800.webp 800w, /assets/img/sade/3d/figuier-chambre-1-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-vy — Sovrum 1" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -173,7 +187,7 @@
               <figcaption>Sovrum 1</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="5">
                 <img src="/assets/img/sade/3d/figuier-chambre-2-800.webp" srcset="/assets/img/sade/3d/figuier-chambre-2-800.webp 800w, /assets/img/sade/3d/figuier-chambre-2-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-vy — Sovrum 2" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -181,7 +195,7 @@
               <figcaption>Sovrum 2</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="6">
                 <img src="/assets/img/sade/3d/figuier-chambre-3-800.webp" srcset="/assets/img/sade/3d/figuier-chambre-3-800.webp 800w, /assets/img/sade/3d/figuier-chambre-3-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-vy — Sovrum 3" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -189,7 +203,7 @@
               <figcaption>Sovrum 3</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="7">
                 <img src="/assets/img/sade/3d/figuier-salle-eau-800.webp" srcset="/assets/img/sade/3d/figuier-salle-eau-800.webp 800w, /assets/img/sade/3d/figuier-salle-eau-896.webp 896w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="1071" alt="3D-vy — Duschrum" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -309,6 +323,7 @@
   <script src="/lots-data.js" defer></script>
   <script src="/translations.js" defer></script>
   <script src="/i18n.js" defer></script>
+  <script src="/motion-lib.js" defer></script>
   <script src="/main.js" defer></script>
   <script src="/consent.js" defer></script>
 </body>

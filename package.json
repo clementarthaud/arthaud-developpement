@@ -1,0 +1,25 @@
+{
+  "name": "arthaud-developpement",
+  "version": "1.0.0",
+  "description": "Site statique 5 pages, palette « Méditerranée vivante », déployable sur Netlify Drop ou GitHub Pages.",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clementarthaud/arthaud-developpement.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/clementarthaud/arthaud-developpement/issues"
+  },
+  "homepage": "https://github.com/clementarthaud/arthaud-developpement#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "motion": "^15.0.2",
+    "playwright": "^1.65.2"
+  }
+}

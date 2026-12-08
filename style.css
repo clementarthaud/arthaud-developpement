@@ -180,6 +180,14 @@ section { padding: var(--space-9) 0; }
 
 .btn--sm { padding: 10px 18px; font-size: 11px; }
 
+/* Sur petit écran, un bouton passe à la ligne plutôt que de déborder
+   (libellés longs en allemand, suédois, norvégien). */
+@media (max-width: 640px) {
+  .btn { white-space: normal; }
+  .op-row__ctas .btn,
+  .lot-page__ctas .btn { width: 100%; }
+}
+
 /* ---------- 4. HEADER ---------- */
 .header {
   position: fixed;
@@ -324,9 +332,11 @@ section { padding: var(--space-9) 0; }
 .hero {
   position: relative;
   height: 100vh;
+  height: 100dvh;
   min-height: 640px;
   overflow: hidden;
   color: var(--c-bg);
+  padding: 0; /* neutralise le padding vertical générique des sections */
 }
 .hero__media {
   position: absolute;
@@ -348,76 +358,17 @@ section { padding: var(--space-9) 0; }
   transition: opacity 250ms ease;
 }
 .hero__media .is-active { opacity: 1; }
-
-/* Sur mobile portrait : la vidéo occupe les 2/3 supérieurs en cover (pleine
-   largeur, sans bandes latérales), avec une fine bande crème en haut pour
-   laisser respirer le logo "Arthaud Développement". Le 1/3 inférieur reste
-   crème pour accueillir le texte hero en typo sombre. */
-@media (max-width: 768px) and (orientation: portrait) {
-  .hero {
-    background: var(--c-bg);
-  }
-  .hero__media {
-    /* 72px = hauteur du header, la vidéo démarre juste en-dessous */
-    inset: 72px 0 auto 0;
-    height: calc(66.66% - 72px);
-  }
-  /* Sur cette bande claire, le logo doit être sombre */
-  .header--transparent:not(.scrolled) .logo,
-  .header--transparent:not(.scrolled) .logo small,
-  .header--transparent:not(.scrolled) .nav a {
-    color: var(--c-ink);
-  }
-  .header--transparent:not(.scrolled) .menu-toggle span {
-    background: var(--c-ink);
-  }
-  .hero__media img,
-  .hero__media video {
-    object-fit: cover;
-    transform: none;
-  }
-  /* L'overlay sombre est limité à la zone vidéo (sous la bande du logo) */
-  .hero::after {
-    inset: 72px 0 33.34% 0;
-    background: linear-gradient(180deg,
-      rgba(30,28,26,.15) 0%,
-      rgba(30,28,26,.05) 40%,
-      rgba(30,28,26,.55) 100%);
-  }
-  /* Texte hero sur le 1/3 crème : passe en sombre */
-  .hero h1,
-  .hero p,
-  .hero .eyebrow {
-    color: var(--c-ink);
-  }
-  .hero .eyebrow { opacity: .75; }
-  .hero p        { opacity: .85; }
-  /* Le bouton "ghost" était blanc transparent sur fond sombre → adapté pour fond clair */
-  .hero .btn--ghost {
-    color: var(--c-ink);
-    border-color: var(--c-ink);
-  }
-  .hero .btn--light {
-    background: var(--c-ink);
-    color: var(--c-bg);
-    border-color: var(--c-ink);
-  }
-  /* Le texte hero démarre juste sous la vidéo */
-  .hero__inner {
-    justify-content: flex-start;
-    padding-top: calc(66.66vh + var(--space-5));
-    padding-bottom: var(--space-6);
-  }
-}
-.hero::after {
+/* Le voile porte sur le média lui-même : sur mobile, où le média ne couvre
+   plus que le haut du hero, le dégradé suit automatiquement son cadre. */
+.hero__media::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
     rgba(30,28,26,.35) 0%,
-    rgba(30,28,26,.15) 35%,
-    rgba(30,28,26,.55) 100%);
-  z-index: 1;
+    rgba(30,28,26,.12) 38%,
+    rgba(30,28,26,.52) 100%);
+  z-index: 3;
   pointer-events: none;
 }
 .hero__inner {
@@ -427,7 +378,7 @@ section { padding: var(--space-9) 0; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: var(--space-9);
+  padding-bottom: var(--space-8);
 }
 .hero .eyebrow {
   color: rgba(255,255,255,.85);
@@ -435,16 +386,91 @@ section { padding: var(--space-9) 0; }
 }
 .hero h1 {
   color: var(--c-bg);
-  max-width: 18ch;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  max-width: 15ch;
   margin-bottom: var(--space-5);
+  text-wrap: balance;
+  text-shadow: 0 1px 24px rgba(30,28,26,.25);
 }
 .hero p {
   color: rgba(255,255,255,.92);
-  font-size: 1.1rem;
-  max-width: 52ch;
+  font-size: 1.08rem;
+  max-width: 44ch;
   margin-bottom: var(--space-6);
 }
 .hero__cta { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+/* Sur mobile portrait : composition en flux naturel. La vidéo occupe un cadre
+   fixe sous le header, le texte et les boutons prennent leur hauteur réelle
+   sur fond crème — plus de texte clair sur photo ni de bouton coupé. */
+@media (max-width: 768px) and (orientation: portrait) {
+  .hero {
+    height: auto;
+    min-height: 100dvh;
+    background: var(--c-bg);
+    color: var(--c-ink);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__media {
+    position: relative;
+    inset: auto;
+    margin-top: 72px; /* hauteur du header */
+    height: clamp(290px, 38dvh, 430px);
+    flex: none;
+  }
+  .hero__media::after {
+    background: linear-gradient(180deg,
+      rgba(30,28,26,.18) 0%,
+      rgba(30,28,26,.04) 45%,
+      rgba(30,28,26,.22) 100%);
+  }
+  /* Bande crème en haut : le logo et le menu passent en sombre */
+  .header--transparent:not(.scrolled) .logo,
+  .header--transparent:not(.scrolled) .logo small,
+  .header--transparent:not(.scrolled) .nav a {
+    color: var(--c-ink);
+  }
+  .header--transparent:not(.scrolled) .menu-toggle span {
+    background: var(--c-ink);
+  }
+  .header--transparent:not(.scrolled) .lang-switch summary {
+    border-color: rgba(30, 28, 26, .25);
+  }
+  .hero__inner {
+    height: auto;
+    flex: 1;
+    justify-content: flex-start;
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-6);
+  }
+  .hero .eyebrow { color: var(--c-stone); margin-bottom: var(--space-2); font-size: 10px; }
+  .hero h1 {
+    color: var(--c-ink);
+    font-size: clamp(1.8rem, 7.6vw, 2.3rem);
+    text-shadow: none;
+    margin-bottom: var(--space-3);
+  }
+  .hero p {
+    color: #3A3833;
+    font-size: 1rem;
+    margin-bottom: var(--space-4);
+  }
+  /* Boutons empilés pleine largeur : les libellés longs (allemand, suédois…)
+     passent à la ligne au lieu de déborder. */
+  .hero__cta { flex-direction: column; align-items: stretch; }
+  .hero__cta .btn { white-space: normal; width: 100%; }
+  .hero .btn--light {
+    background: var(--c-ink);
+    color: var(--c-bg);
+    border-color: var(--c-ink);
+  }
+  .hero .btn--ghost {
+    color: var(--c-ink);
+    border-color: rgba(30, 28, 26, .45);
+  }
+  .hero .btn--ghost:hover { background: rgba(30, 28, 26, .06); border-color: var(--c-ink); }
+}
 
 .hero__scroll {
   position: absolute;
@@ -490,17 +516,35 @@ section { padding: var(--space-9) 0; }
   font-size: clamp(2.25rem, 4.5vw, 3.5rem);
   margin-bottom: var(--space-4);
   max-width: 22ch;
+  text-wrap: balance;
 }
 .page-hero p { max-width: 60ch; color: #3A3833; font-size: 1.08rem; }
+/* Variante compacte (Stock) : le catalogue doit apparaître au plus tôt */
+.page-hero--compact { padding-top: 136px; padding-bottom: var(--space-6); }
+.page-hero--compact h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-bottom: var(--space-3); }
+.page-hero--compact p { font-size: 1rem; }
+@media (max-width: 768px) {
+  .page-hero { padding-top: 128px; padding-bottom: var(--space-6); }
+  .page-hero--compact { padding-top: 104px; padding-bottom: var(--space-5); }
+  .page-hero--compact h1 { font-size: 1.65rem; }
+  .page-hero--compact p { font-size: .95rem; }
+}
 
 /* ---------- 6. INDEX — TILES ---------- */
+/* La vue d'architecture (Opérations) domine la composition ; Stock et
+   Réalisations l'accompagnent en colonne, comme des images secondaires. */
 .tiles { background: var(--c-bg); }
 .tiles__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: var(--space-5);
 }
-@media (max-width: 880px) { .tiles__grid { grid-template-columns: 1fr; } }
+.tile--lead { grid-row: 1 / 3; }
+@media (max-width: 880px) {
+  .tiles__grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .tile--lead { grid-row: auto; }
+}
 
 .tile {
   position: relative;
@@ -511,16 +555,22 @@ section { padding: var(--space-9) 0; }
   aspect-ratio: 4/5;
   color: var(--c-bg);
 }
+.tile--lead { aspect-ratio: auto; min-height: 100%; }
+.tiles__grid .tile:not(.tile--lead) { aspect-ratio: 16/10; }
+@media (max-width: 880px) {
+  /* Cadres moins hauts sur téléphone, rythme naturel entre les trois entrées */
+  .tile, .tile--lead, .tiles__grid .tile:not(.tile--lead) { aspect-ratio: 16/11; min-height: 0; }
+}
 .tile__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s ease, opacity .6s ease;
-  opacity: .85;
+  transition: transform 520ms cubic-bezier(.33,1,.68,1), opacity 320ms ease;
+  opacity: .88;
 }
-.tile:hover .tile__img { transform: scale(1.06); opacity: .7; }
+.tile:hover .tile__img { transform: scale(1.03); opacity: .78; }
 .tile::after {
   content: "";
   position: absolute;
@@ -546,33 +596,50 @@ section { padding: var(--space-9) 0; }
   text-transform: uppercase;
 }
 .tile__arrow svg { transition: transform var(--transition); }
-.tile:hover .tile__arrow svg { transform: translateX(6px); }
+.tile:hover .tile__arrow svg { transform: translateX(4px); }
 
-/* ---------- 7. INDEX — ABOUT BAND ---------- */
+/* ---------- 7. INDEX — ABOUT BAND (double page de magazine) ---------- */
 .about-band { background: var(--c-bg-warm); }
 .about-band__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-9);
-  align-items: center;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(var(--space-7), 7vw, 120px);
+  align-items: start;
 }
-@media (max-width: 880px) { .about-band__grid { grid-template-columns: 1fr; gap: var(--space-7); } }
+@media (max-width: 880px) { .about-band__grid { grid-template-columns: 1fr; gap: var(--space-6); } }
 
 .about-band__img {
   aspect-ratio: 4/5;
   background: var(--c-sand);
   overflow: hidden;
   border-radius: var(--radius);
+  position: sticky;
+  top: 96px;
 }
 .about-band__img img { width: 100%; height: 100%; object-fit: cover; }
-.about-band h2 { margin-bottom: var(--space-4); }
-.about-band p { margin-bottom: var(--space-4); color: #3A3833; }
+@media (max-width: 880px) {
+  .about-band__img { aspect-ratio: 16/11; position: static; }
+}
+.about-band__text { padding-top: var(--space-4); }
+.about-band h2 {
+  margin-bottom: var(--space-5);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.about-band p {
+  margin-bottom: var(--space-4);
+  color: #3A3833;
+  max-width: 58ch;
+}
 .about-band .signature {
   font-family: var(--ff-display);
   font-style: italic;
   font-size: 1.2rem;
   color: var(--c-sky-deep);
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--c-sand);
+  max-width: 58ch;
 }
 
 /* ---------- 8. CTA BAND ---------- */
@@ -641,10 +708,15 @@ section { padding: var(--space-9) 0; }
 .gallery-strip__item img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform var(--transition);
+  transition: transform 480ms cubic-bezier(.33,1,.68,1);
   cursor: zoom-in;
 }
-.gallery-strip__item:hover img { transform: scale(1.05); }
+.gallery-strip__item:hover img { transform: scale(1.03); }
+/* Rythme de reportage : la première photo de chaque série est plus généreuse */
+.gallery-strip__item:first-child { width: 430px; }
+@media (max-width: 768px) {
+  .gallery-strip__item:first-child { width: 280px; }
+}
 
 /* ---------- LIGHTBOX ---------- */
 .lightbox {
@@ -657,13 +729,16 @@ section { padding: var(--space-9) 0; }
   justify-content: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 280ms ease, visibility 280ms ease;
+  /* La visibilité bascule instantanément à l'ouverture (focus immédiat
+     possible) et seulement après le fondu à la fermeture. */
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 .lightbox.is-open {
   opacity: 1;
   visibility: visible;
+  transition: opacity 220ms ease;
 }
 .lightbox__stage {
   position: relative;
@@ -682,7 +757,7 @@ section { padding: var(--space-9) 0; }
   border-radius: var(--radius);
   box-shadow: 0 30px 80px rgba(0,0,0,.5);
   background: var(--c-ink);
-  transition: opacity 200ms ease;
+  transition: opacity 180ms ease;
   cursor: zoom-out;
 }
 .lightbox__img.is-loading { opacity: 0; }
@@ -800,12 +875,55 @@ body.lightbox-open { overflow: hidden; }
   border-radius: var(--radius);
   background: var(--c-sand);
 }
+/* Cadrages variables selon la photo disponible (reportage) */
+.op-row__media--wide { aspect-ratio: 16/10; }
+.op-row__media--tall { aspect-ratio: 4/4.6; }
+@media (max-width: 880px) {
+  .op-row__media--tall { aspect-ratio: 4/3.4; }
+}
 .op-row__media img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform 1.2s ease;
+  transition: transform 520ms cubic-bezier(.33,1,.68,1);
 }
-.op-row:hover .op-row__media img { transform: scale(1.04); }
+.op-row:hover .op-row__media img { transform: scale(1.02); }
+
+/* Image d'ouverture éditoriale (Jardins de Sade) */
+.op-hero { margin: 0 0 var(--space-7); }
+.op-hero__frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--c-sand);
+}
+.op-hero img {
+  width: 100%;
+  aspect-ratio: 21/9;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+@media (max-width: 768px) {
+  .op-hero img { aspect-ratio: 16/10; }
+}
+.op-hero figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #6E675D;
+}
+/* Légende en médaillon sur une image cadrée (façade existante) */
+.op-media-caption {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  max-width: calc(100% - var(--space-5));
+  background: rgba(250, 250, 247, .92);
+  color: var(--c-ink);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 6px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--c-sand);
+  z-index: 1;
+}
 
 .op-row__body .eyebrow { margin-bottom: var(--space-3); color: var(--c-sky-deep); }
 .op-row__body h2 { margin-bottom: var(--space-2); }
@@ -824,7 +942,7 @@ body.lightbox-open { overflow: hidden; }
 
 .op-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
   padding: var(--space-5) 0;
   border-top: 1px solid var(--c-sand);
@@ -843,6 +961,10 @@ body.lightbox-open { overflow: hidden; }
   font-family: var(--ff-display);
   font-size: 1.3rem;
   color: var(--c-ink);
+  overflow-wrap: break-word;
+}
+@media (max-width: 480px) {
+  .op-stat__value { font-size: 1.1rem; }
 }
 
 /* Curseur de précommercialisation — tape-à-l'œil, doré-cuivré sur fond sombre */
@@ -1053,6 +1175,13 @@ body.lightbox-open { overflow: hidden; }
   transition: var(--transition);
 }
 .filter-select select:hover { border-color: var(--c-sky-deep); }
+/* Filtre appliqué : repère visuel immédiat (bordure + fond + point) */
+.filter-select.is-active select {
+  border-color: var(--c-sky-deep);
+  background: rgba(123, 174, 200, .1);
+  box-shadow: inset 0 0 0 1px var(--c-sky-deep);
+}
+.filter-select.is-active::after { border-color: var(--c-sky-deep); }
 .filter-select::after {
   content: "";
   position: absolute;
@@ -1077,8 +1206,12 @@ body.lightbox-open { overflow: hidden; }
   text-underline-offset: 4px;
 }
 @media (max-width: 768px) {
-  .stock-filters__label { width: 100%; }
+  /* Quatre filtres en 2×2 compact : la première photo apparaît plus tôt */
+  .stock-filters { padding: var(--space-3) 0; }
+  .stock-filters__label { display: none; }
   .filter-select { min-width: calc(50% - var(--space-2)); flex: 0 0 calc(50% - var(--space-2)); }
+  .filter-select select { padding: 9px 30px 9px 11px; }
+  .filter-reset { padding: 8px 10px; }
 }
 
 .stock-count {
@@ -1087,7 +1220,7 @@ body.lightbox-open { overflow: hidden; }
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--c-stone);
-  margin: var(--space-7) 0 var(--space-5);
+  margin: 0 0 var(--space-5);
 }
 
 /* Stock grid */
@@ -1171,6 +1304,22 @@ body.lightbox-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+/* Ordre de lecture comparable d'une carte à l'autre :
+   statut → nom → typologie → surfaces → prix → action */
+.lot-card__body .lot-card__statut { order: -1; }
+/* Rangée prix alignée en bas de carte, chiffres tabulaires stables */
+.lot-card__price { font-variant-numeric: tabular-nums; }
+/* Transition courte et interruptible au filtrage (cartes entrantes) */
+.lot-card.is-entering {
+  animation: lotEnter 200ms cubic-bezier(.33,1,.68,1) both;
+}
+@keyframes lotEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lot-card.is-entering { animation: none; }
 }
 .lot-card__type {
   font-family: var(--ff-label);
@@ -1488,10 +1637,15 @@ body.lightbox-open { overflow: hidden; }
 /* ---------- 14. REVEAL ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 800ms cubic-bezier(.4,0,.2,1), transform 800ms cubic-bezier(.4,0,.2,1);
+  transform: translateY(16px);
+  transition: opacity 600ms cubic-bezier(.33,1,.68,1), transform 600ms cubic-bezier(.33,1,.68,1);
 }
 .reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- 14b. SETTLE — l'image d'architecture se pose dans son cadre.
+   L'état initial (scale 1.025) est posé par main.js uniquement quand le
+   mouvement est permis : sans JS ou en mouvement réduit, image intacte. */
+.img-settle { transform-origin: center; }
 
 /* ---------- 15. ACCESSIBILITY ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1783,6 +1937,7 @@ body.lot-modal-open { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
+  /* Bandeau compact : il masque moins le contenu à la première visite */
   .cookie-consent {
     left: var(--space-3);
     right: var(--space-3);
@@ -1791,14 +1946,16 @@ body.lot-modal-open { overflow: hidden; }
   .cookie-consent__inner {
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-4);
+    gap: var(--space-3);
     padding: var(--space-4);
   }
+  .cookie-consent__text { font-size: 13px; line-height: 1.45; }
   .cookie-consent__actions {
     justify-content: stretch;
   }
   .cookie-consent__actions .btn {
     flex: 1;
+    white-space: normal;
   }
 }
 
@@ -2142,6 +2299,100 @@ a, button, select, [role="button"] { touch-action: manipulation; }
    FICHES APPARTEMENT — pages dédiées (URL permanentes, 5 langues)
    =========================================================== */
 .lot-page__head { padding-top: calc(var(--space-7) + 70px); padding-bottom: var(--space-5); }
+/* Tête compacte : seule la navigation, l'identité du bien vit dans le hero */
+.lot-page__head--compact {
+  padding-top: calc(72px + var(--space-5));
+  padding-bottom: 0;
+}
+
+/* ---------- Ouverture : grande perspective + panneau d'identité ---------- */
+.lot-hero { padding: var(--space-4) 0 var(--space-6); }
+.lot-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(var(--space-5), 4vw, var(--space-8));
+  align-items: center;
+}
+.lot-hero__media { margin: 0; min-width: 0; }
+.lot-hero__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--c-bg-warm);
+}
+.lot-hero__btn img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+}
+.lot-hero__btn:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
+/* Lot sans perspective : son plan s'affiche entier, jamais recadré */
+.lot-hero__media--plan .lot-hero__btn {
+  background: #FFFFFF;
+  border: 1px solid var(--c-sand);
+  cursor: zoom-in;
+}
+.lot-hero__media--plan .lot-hero__btn img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  max-height: 480px;
+  padding: var(--space-3);
+}
+.lot-hero__btn .fiche-3d__tag { bottom: 10px; right: 10px; }
+.lot-hero__media figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #6E675D;
+}
+.lot-hero__panel .eyebrow { margin-bottom: var(--space-3); }
+.lot-hero__panel h1 {
+  font-size: clamp(1.55rem, 2.6vw, 2.3rem);
+  margin-bottom: var(--space-3);
+  text-wrap: balance;
+}
+.lot-hero__panel .statut { margin: 0 0 var(--space-3); }
+.lot-hero__panel .lot-page__price { margin: 0 0 var(--space-2); }
+.lot-hero__panel .lot-card__type { display: block; margin-bottom: var(--space-4); }
+.lot-hero__panel .lot-page__ctas { margin-top: var(--space-2); }
+.lot-hero__planlink { margin-top: var(--space-4); }
+.lot-hero__planlink button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-label);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--c-sky-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.lot-hero__planlink button:hover { color: var(--c-ink); }
+.lot-page__content { padding-top: var(--space-6); }
+
+@media (max-width: 880px) {
+  /* Mobile : titre → statut/prix → perspective, actions juste après l'image */
+  .lot-hero { padding-top: var(--space-2); }
+  .lot-hero__grid { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+  .lot-hero__panel { display: contents; }
+  .lot-hero__panel h1 { font-size: 1.4rem; margin-bottom: var(--space-2); }
+  .lot-hero__panel .statut { margin-bottom: var(--space-2); }
+  .lot-hero__panel .lot-page__price { font-size: 1.45rem; margin-bottom: 2px; }
+  .lot-hero__panel .lot-card__type { margin-bottom: var(--space-3); }
+  .lot-hero__media { order: 5; }
+  .lot-hero__panel .lot-page__ctas { order: 6; margin-top: var(--space-4); }
+  .lot-hero__planlink { order: 7; margin-top: var(--space-3); }
+  .lot-hero__btn img { aspect-ratio: 4/3; }
+}
+
 .lot-page__breadcrumb {
   font-size: 13px;
   color: var(--c-stone);

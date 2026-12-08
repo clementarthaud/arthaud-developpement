@@ -98,20 +98,41 @@
 
   <main class="lot-page" data-lot-page="JDS-CYPRES">
 
-    <section class="lot-page__head">
+    <section class="lot-page__head lot-page__head--compact">
       <div class="container">
         <nav class="lot-page__breadcrumb" aria-label="Brødsmulesti">
           <a href="/nb/">Hjem</a> › <a href="/nb/operations.html">Les Jardins de Sade</a> › <span aria-current="page">Cyprès</span>
         </nav>
-        <span class="eyebrow">Les Jardins de Sade · Rue Sade 21/23 · Gamlebyen i Antibes</span>
-        <h1>Cyprès — 3-roms leilighet, bud mottatt — gamlebyen i Antibes</h1>
-        <p class="statut statut--offre">Bud mottatt</p>
-        <p class="lot-page__price">890 000 € <small>inkl. meglerhonorar</small></p>
-        <span class="lot-card__type">3-roms · 2 soverom · 2 bad · 1 etasje opp</span>
       </div>
     </section>
 
-    <section>
+    <section class="lot-hero">
+      <div class="container lot-hero__grid">
+          <figure class="lot-hero__media">
+            <button type="button" class="lot-hero__btn" data-view-idx="0">
+              <img src="/assets/img/sade/3d/cypres-sejour-1376.webp" srcset="/assets/img/sade/3d/cypres-sejour-800.webp 800w, /assets/img/sade/3d/cypres-sejour-1376.webp 1376w"
+                   sizes="(max-width: 880px) 100vw, (max-width: 1280px) 56vw, 700px"
+                   width="800" height="447" alt="3D-visning — Stue og spisestue"
+                   class="img-settle" fetchpriority="high" decoding="async">
+              <span class="fiche-3d__tag">3D-visning</span>
+            </button>
+            <figcaption>Stue og spisestue</figcaption>
+          </figure>
+        <div class="lot-hero__panel">
+          <span class="eyebrow">Les Jardins de Sade · Rue Sade 21/23 · Gamlebyen i Antibes</span>
+          <h1>Cyprès — 3-roms leilighet, bud mottatt — gamlebyen i Antibes</h1>
+          <p class="statut statut--offre">Bud mottatt</p>
+          <p class="lot-page__price">890 000 € <small>inkl. meglerhonorar</small></p>
+          <span class="lot-card__type">3-roms · 2 soverom · 2 bad · 1 etasje opp</span>
+          <div class="lot-page__ctas">
+            <a class="btn btn--primary" href="/nb/contact.html?ref=JDS-CYPRES">Spør om denne boligen</a>
+          </div>
+          <p class="lot-hero__planlink"><button type="button">Forstørr plantegningen</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lot-page__content">
       <div class="container lot-page__grid">
         <div class="lot-page__main">
           <p class="lot-detail__intro">Leiligheten Cyprès — moderne Provence, naturlig eleganse. Romslig leilighet med to soverom én etasje opp i Les Jardins de Sade: stue på 35 m², to soverom med hvert sitt bad, mineralske toner og varmt treverk.</p>
@@ -133,15 +154,7 @@
             </div>
           <div class="fiche-3d-grid">
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
-                <img src="/assets/img/sade/3d/cypres-sejour-800.webp" srcset="/assets/img/sade/3d/cypres-sejour-800.webp 800w, /assets/img/sade/3d/cypres-sejour-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
-                     width="800" height="447" alt="3D-visning — Stue og spisestue" loading="lazy" decoding="async">
-                <span class="fiche-3d__tag">3D-visning</span>
-              </button>
-              <figcaption>Stue og spisestue</figcaption>
-            </figure>
-            <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="1">
                 <img src="/assets/img/sade/3d/cypres-cuisine-800.webp" srcset="/assets/img/sade/3d/cypres-cuisine-800.webp 800w, /assets/img/sade/3d/cypres-cuisine-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-visning — Åpent kjøkken mot spiseplassen" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -149,7 +162,7 @@
               <figcaption>Åpent kjøkken mot spiseplassen</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="2">
                 <img src="/assets/img/sade/3d/cypres-salon-800.webp" srcset="/assets/img/sade/3d/cypres-salon-800.webp 800w, /assets/img/sade/3d/cypres-salon-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-visning — Salong" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -157,7 +170,7 @@
               <figcaption>Salong</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="3">
                 <img src="/assets/img/sade/3d/cypres-entree-800.webp" srcset="/assets/img/sade/3d/cypres-entree-800.webp 800w, /assets/img/sade/3d/cypres-entree-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="442" alt="3D-visning — Entré og kjøkken" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -165,7 +178,7 @@
               <figcaption>Entré og kjøkken</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="4">
                 <img src="/assets/img/sade/3d/cypres-chambre-1-800.webp" srcset="/assets/img/sade/3d/cypres-chambre-1-800.webp 800w, /assets/img/sade/3d/cypres-chambre-1-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="450" alt="3D-visning — Hovedsoverom" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -173,7 +186,7 @@
               <figcaption>Hovedsoverom</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="5">
                 <img src="/assets/img/sade/3d/cypres-chambre-2-800.webp" srcset="/assets/img/sade/3d/cypres-chambre-2-800.webp 800w, /assets/img/sade/3d/cypres-chambre-2-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-visning — Soverom 2" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -181,7 +194,7 @@
               <figcaption>Soverom 2</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="6">
                 <img src="/assets/img/sade/3d/cypres-chambre-2-vue-800.webp" srcset="/assets/img/sade/3d/cypres-chambre-2-vue-800.webp 800w, /assets/img/sade/3d/cypres-chambre-2-vue-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-visning — Soverom 2 — utsikt over takene" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -189,7 +202,7 @@
               <figcaption>Soverom 2 — utsikt over takene</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="7">
                 <img src="/assets/img/sade/3d/cypres-salle-eau-800.webp" srcset="/assets/img/sade/3d/cypres-salle-eau-800.webp 800w, /assets/img/sade/3d/cypres-salle-eau-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-visning — Bad med dusj" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -308,6 +321,7 @@
   <script src="/lots-data.js" defer></script>
   <script src="/translations.js" defer></script>
   <script src="/i18n.js" defer></script>
+  <script src="/motion-lib.js" defer></script>
   <script src="/main.js" defer></script>
   <script src="/consent.js" defer></script>
 </body>

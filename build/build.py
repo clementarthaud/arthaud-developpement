@@ -203,7 +203,7 @@ def absolutize_assets(html):
     html = re.sub(r'srcset="assets/', 'srcset="/assets/', html)
     html = html.replace(', assets/', ', /assets/')
     html = html.replace('href="style.css"', 'href="/style.css"')
-    for js in ('lots-data.js', 'translations.js', 'i18n.js', 'main.js', 'consent.js'):
+    for js in ('lots-data.js', 'translations.js', 'i18n.js', 'motion-lib.js', 'main.js', 'consent.js'):
         html = html.replace('src="%s"' % js, 'src="/%s"' % js)
     return html
 
@@ -319,25 +319,69 @@ def feature_rows(key, lang):
     row('fiche.ref', META[key]['ref'])
     return '\n'.join(rows)
 
-def views_grid(key, lang):
+def views_grid(key, lang, start=0):
+    """Vignettes 3D ; start>0 saute les vues déjà montrées en ouverture.
+    Chaque bouton porte l'index réel de sa vue (data-view-idx) : la
+    visionneuse navigue dans la série complète du lot."""
     lot = LOTS[key]
     figs = []
-    for v in lot.get('views', []):
+    for i, v in enumerate(lot.get('views', [])):
+        if i < start:
+            continue
         cap = v.get(lang) or v['fr']
         alt = '%s — %s' % (tr('media.tag.3d', lang), cap)
         figs.append(
             '            <figure class="fiche-3d">\n'
-            '              <button type="button" class="fiche-3d__btn">\n'
+            '              <button type="button" class="fiche-3d__btn" data-view-idx="%d">\n'
             '                <img src="%s" srcset="%s %dw, %s %dw" sizes="(max-width: 640px) 92vw, 400px"\n'
             '                     width="%d" height="%d" alt="%s" loading="lazy" decoding="async">\n'
             '                <span class="fiche-3d__tag">%s</span>\n'
             '              </button>\n'
             '              <figcaption>%s</figcaption>\n'
             '            </figure>'
-            % (v['small']['src'], v['small']['src'], v['small']['w'], v['large']['src'], v['large']['w'],
+            % (i, v['small']['src'], v['small']['src'], v['small']['w'], v['large']['src'], v['large']['w'],
                v['small']['w'], v['small']['h'], htmlmod.escape(alt, quote=True),
                tr('media.tag.3d', lang), htmlmod.escape(cap, quote=False)))
     return '\n'.join(figs)
+
+def lot_hero_media(key, lang):
+    """Média d'ouverture : la première perspective du lot (séjour), sinon son
+    plan — même visuel, mêmes légendes et mêmes fonctions que le reste de la
+    fiche (visionneuse)."""
+    lot = LOTS[key]
+    views = lot.get('views', [])
+    if views:
+        v = views[0]
+        cap = v.get(lang) or v['fr']
+        alt = '%s — %s' % (tr('media.tag.3d', lang), cap)
+        return ('          <figure class="lot-hero__media">\n'
+                '            <button type="button" class="lot-hero__btn" data-view-idx="0">\n'
+                '              <img src="%s" srcset="%s %dw, %s %dw"\n'
+                '                   sizes="(max-width: 880px) 100vw, (max-width: 1280px) 56vw, 700px"\n'
+                '                   width="%d" height="%d" alt="%s"\n'
+                '                   class="img-settle" fetchpriority="high" decoding="async">\n'
+                '              <span class="fiche-3d__tag">%s</span>\n'
+                '            </button>\n'
+                '            <figcaption>%s</figcaption>\n'
+                '          </figure>'
+                % (v['large']['src'], v['small']['src'], v['small']['w'], v['large']['src'], v['large']['w'],
+                   v['small']['w'], v['small']['h'], htmlmod.escape(alt, quote=True),
+                   tr('media.tag.3d', lang), htmlmod.escape(cap, quote=False)))
+    plan = lot['plan']
+    plan_label = (lot.get('planLabel') or {}).get(lang) or (lot.get('planLabel') or {}).get('fr') or tr('media.tag.plan', lang)
+    plan_alt = '%s — %s' % (tr('fiche.plan.title', lang), lot['name'])
+    return ('          <figure class="lot-hero__media lot-hero__media--plan">\n'
+            '            <button type="button" class="lot-hero__btn lot-hero__btn--plan" aria-label="%s">\n'
+            '              <img src="%s" srcset="%s %dw, %s %dw"\n'
+            '                   sizes="(max-width: 880px) 100vw, (max-width: 1280px) 56vw, 700px"\n'
+            '                   width="%d" height="%d" alt="%s" fetchpriority="high" decoding="async">\n'
+            '            </button>\n'
+            '            <figcaption>%s</figcaption>\n'
+            '          </figure>'
+            % (htmlmod.escape(tr('fiche.plan.zoom', lang), quote=True),
+               plan['large']['src'], plan['small']['src'], plan['small']['w'], plan['large']['src'], plan['large']['w'],
+               plan['small']['w'], plan['small']['h'], htmlmod.escape(plan_alt, quote=True),
+               htmlmod.escape(plan_label, quote=False)))
 
 def docs_strip(key, lang):
     docs = [
@@ -391,22 +435,40 @@ def fiche_main(key, lang):
         others.append('          <li><a href="%s">%s — %s</a></li>'
                       % (fiche_url(ok, lang), lot_name(ok, lang), TYPO_SHORT[typo_code(ok)][lang]))
 
+    # Lien « Agrandir le plan » dès l'ouverture (libellé existant) — inutile
+    # quand le plan est déjà le média d'ouverture.
+    planlink = ''
+    if lot.get('views'):
+        planlink = ('          <p class="lot-hero__planlink"><button type="button">%s</button></p>\n'
+                    % tr('fiche.plan.zoom', lang))
+
     return '''  <main class="lot-page" data-lot-page="%(ref)s">
 
-    <section class="lot-page__head">
+    <section class="lot-page__head lot-page__head--compact">
       <div class="container">
         <nav class="lot-page__breadcrumb" aria-label="%(bc_aria)s">
           <a href="%(home)s">%(bc_home)s</a> › <a href="%(ops)s">Les Jardins de Sade</a> › <span aria-current="page">%(bc_name)s</span>
         </nav>
-        <span class="eyebrow">%(loc)s</span>
-        <h1>%(h1)s</h1>
-        <p class="statut statut--%(status)s">%(status_label)s</p>
-        <p class="lot-page__price">%(price)s <small>%(fai)s</small></p>
-        <span class="lot-card__type">%(typeline)s</span>
       </div>
     </section>
 
-    <section>
+    <section class="lot-hero">
+      <div class="container lot-hero__grid">
+%(hero_media)s
+        <div class="lot-hero__panel">
+          <span class="eyebrow">%(loc)s</span>
+          <h1>%(h1)s</h1>
+          <p class="statut statut--%(status)s">%(status_label)s</p>
+          <p class="lot-page__price">%(price)s <small>%(fai)s</small></p>
+          <span class="lot-card__type">%(typeline)s</span>
+          <div class="lot-page__ctas">
+            <a class="btn btn--primary" href="%(contact)s">%(cta1)s</a>
+%(cta2)s          </div>
+%(planlink)s        </div>
+      </div>
+    </section>
+
+    <section class="lot-page__content">
       <div class="container lot-page__grid">
         <div class="lot-page__main">
           <p class="lot-detail__intro">%(intro)s</p>
@@ -487,7 +549,9 @@ def fiche_main(key, lang):
         'd3_title': tr('fiche.3d.title', lang),
         'nviews': len(lot.get('views', [])),
         'notice': notice,
-        'views': views_grid(key, lang),
+        'views': views_grid(key, lang, start=1 if lot.get('views') else 0),
+        'hero_media': lot_hero_media(key, lang),
+        'planlink': planlink,
         'docs_title': tr('fiche.docs.title', lang),
         'docs': docs_strip(key, lang),
         'features': feature_rows(key, lang),

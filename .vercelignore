@@ -51,3 +51,7 @@ assets/photos/36-republique-interieur-2.jpg
 assets/photos/hero-vieil-antibes.png
 assets/photos/jardins-sade-existant.jpg
 assets/photos/jardins-sade-render.jpg
+qa/
+node_modules/
+package.json
+package-lock.json

@@ -98,20 +98,41 @@
 
   <main class="lot-page" data-lot-page="JDS-ROMARIN">
 
-    <section class="lot-page__head">
+    <section class="lot-page__head lot-page__head--compact">
       <div class="container">
         <nav class="lot-page__breadcrumb" aria-label="Breadcrumb">
           <a href="/en/">Home</a> › <a href="/en/operations.html">Les Jardins de Sade</a> › <span aria-current="page">Romarin</span>
         </nav>
-        <span class="eyebrow">Les Jardins de Sade · 21/23 rue Sade · Antibes Old Town</span>
-        <h1>Romarin — one-bedroom apartment, under offer in Antibes Old Town</h1>
-        <p class="statut statut--offre">Under offer</p>
-        <p class="lot-page__price">€350,000 <small>agency fees included</small></p>
-        <span class="lot-card__type">One-bedroom apartment · 1st floor</span>
       </div>
     </section>
 
-    <section>
+    <section class="lot-hero">
+      <div class="container lot-hero__grid">
+          <figure class="lot-hero__media">
+            <button type="button" class="lot-hero__btn" data-view-idx="0">
+              <img src="/assets/img/sade/3d/romarin-salon-1445.webp" srcset="/assets/img/sade/3d/romarin-salon-800.webp 800w, /assets/img/sade/3d/romarin-salon-1445.webp 1445w"
+                   sizes="(max-width: 880px) 100vw, (max-width: 1280px) 56vw, 700px"
+                   width="800" height="602" alt="3D view — Living room, stone wall"
+                   class="img-settle" fetchpriority="high" decoding="async">
+              <span class="fiche-3d__tag">3D view</span>
+            </button>
+            <figcaption>Living room, stone wall</figcaption>
+          </figure>
+        <div class="lot-hero__panel">
+          <span class="eyebrow">Les Jardins de Sade · 21/23 rue Sade · Antibes Old Town</span>
+          <h1>Romarin — one-bedroom apartment, under offer in Antibes Old Town</h1>
+          <p class="statut statut--offre">Under offer</p>
+          <p class="lot-page__price">€350,000 <small>agency fees included</small></p>
+          <span class="lot-card__type">One-bedroom apartment · 1st floor</span>
+          <div class="lot-page__ctas">
+            <a class="btn btn--primary" href="/en/contact.html?ref=JDS-ROMARIN">Ask about this property</a>
+          </div>
+          <p class="lot-hero__planlink"><button type="button">Enlarge the floor plan</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lot-page__content">
       <div class="container lot-page__grid">
         <div class="lot-page__main">
           <p class="lot-detail__intro">Romarin apartment — Mediterranean spirit with garrigue accents. One-bedroom on the 1st floor of Les Jardins de Sade: 15.50 m² living room, peaceful bedroom, natural materials and botanical tones.</p>
@@ -133,15 +154,7 @@
             </div>
           <div class="fiche-3d-grid">
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
-                <img src="/assets/img/sade/3d/romarin-salon-800.webp" srcset="/assets/img/sade/3d/romarin-salon-800.webp 800w, /assets/img/sade/3d/romarin-salon-1445.webp 1445w" sizes="(max-width: 640px) 92vw, 400px"
-                     width="800" height="602" alt="3D view — Living room, stone wall" loading="lazy" decoding="async">
-                <span class="fiche-3d__tag">3D view</span>
-              </button>
-              <figcaption>Living room, stone wall</figcaption>
-            </figure>
-            <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="1">
                 <img src="/assets/img/sade/3d/romarin-salon-tv-800.webp" srcset="/assets/img/sade/3d/romarin-salon-tv-800.webp 800w, /assets/img/sade/3d/romarin-salon-tv-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D view — Sitting room, TV corner" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D view</span>
@@ -149,7 +162,7 @@
               <figcaption>Sitting room, TV corner</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="2">
                 <img src="/assets/img/sade/3d/romarin-chambre-800.webp" srcset="/assets/img/sade/3d/romarin-chambre-800.webp 800w, /assets/img/sade/3d/romarin-chambre-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D view — Bedroom" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D view</span>
@@ -157,7 +170,7 @@
               <figcaption>Bedroom</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="3">
                 <img src="/assets/img/sade/3d/romarin-salle-eau-800.webp" srcset="/assets/img/sade/3d/romarin-salle-eau-800.webp 800w, /assets/img/sade/3d/romarin-salle-eau-896.webp 896w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="1071" alt="3D view — Shower room" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D view</span>
@@ -276,6 +289,7 @@
   <script src="/lots-data.js" defer></script>
   <script src="/translations.js" defer></script>
   <script src="/i18n.js" defer></script>
+  <script src="/motion-lib.js" defer></script>
   <script src="/main.js" defer></script>
   <script src="/consent.js" defer></script>
 </body>

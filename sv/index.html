@@ -104,8 +104,8 @@
       <div class="hero__media" aria-hidden="true">
         <img src="/assets/img/hero-poster.jpg" alt="" loading="eager" decoding="async" fetchpriority="high" class="is-active">
         <video src="/assets/videos/hero-1.mp4" poster="/assets/img/hero-poster.jpg" muted playsinline autoplay preload="auto"></video>
-        <video src="/assets/videos/hero-2.mp4" muted playsinline preload="auto"></video>
-        <video src="/assets/videos/hero-3.mp4" muted playsinline preload="auto"></video>
+        <video src="/assets/videos/hero-2.mp4" muted playsinline preload="metadata"></video>
+        <video src="/assets/videos/hero-3.mp4" muted playsinline preload="metadata"></video>
       </div>
 
       <div class="container hero__inner">
@@ -129,7 +129,7 @@
 
         <div class="tiles__grid">
 
-          <a href="/sv/operations.html" class="tile reveal" aria-label="Découvrir les opérations en cours">
+          <a href="/sv/operations.html" class="tile tile--lead reveal" aria-label="Découvrir les opérations en cours">
             <img src="/assets/img/sade/render-800.webp" alt="" class="tile__img" width="800" height="450" loading="lazy">
             <div class="tile__body">
               <span class="eyebrow" data-i18n="home.tile1.eb">Pågående projekt</span>
@@ -173,8 +173,8 @@
       <div class="container">
         <div class="about-band__grid">
 
-          <div class="about-band__img reveal">
-            <img src="/assets/img/sade/facade-800.webp"
+          <div class="about-band__img">
+            <img class="img-settle" src="/assets/img/sade/facade-800.webp"
                  srcset="/assets/img/sade/facade-800.webp 800w, /assets/img/sade/facade-1600.webp 1600w"
                  sizes="(max-width: 880px) 100vw, 50vw"
                  width="800" height="450"
@@ -246,6 +246,7 @@
   <script src="/lots-data.js" defer></script>
   <script src="/translations.js" defer></script>
   <script src="/i18n.js" defer></script>
+  <script src="/motion-lib.js" defer></script>
   <script src="/main.js" defer></script>
   <script src="/consent.js" defer></script>
 </body>

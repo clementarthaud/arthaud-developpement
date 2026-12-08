@@ -98,20 +98,42 @@
 
   <main class="lot-page" data-lot-page="JDS-EUCALYPTUS">
 
-    <section class="lot-page__head">
+    <section class="lot-page__head lot-page__head--compact">
       <div class="container">
         <nav class="lot-page__breadcrumb" aria-label="Fil d&#x27;Ariane">
           <a href="/">Accueil</a> › <a href="/operations.html">Les Jardins de Sade</a> › <span aria-current="page">Appartement Eucalyptus</span>
         </nav>
-        <span class="eyebrow">Les Jardins de Sade · 21/23 rue Sade · Vieil Antibes</span>
-        <h1>Appartement Eucalyptus — T3 duplex à vendre au Vieil Antibes</h1>
-        <p class="statut statut--disponible">Disponible</p>
-        <p class="lot-page__price">595 000 € <small>FAI</small></p>
-        <span class="lot-card__type">T3 duplex · 2 chambres · terrasse · 3ᵉ étage</span>
       </div>
     </section>
 
-    <section>
+    <section class="lot-hero">
+      <div class="container lot-hero__grid">
+          <figure class="lot-hero__media">
+            <button type="button" class="lot-hero__btn" data-view-idx="0">
+              <img src="/assets/img/sade/3d/eucalyptus-salon-1152.webp" srcset="/assets/img/sade/3d/eucalyptus-salon-800.webp 800w, /assets/img/sade/3d/eucalyptus-salon-1152.webp 1152w"
+                   sizes="(max-width: 880px) 100vw, (max-width: 1280px) 56vw, 700px"
+                   width="800" height="644" alt="Vue 3D — Salon, vue sur les toits"
+                   class="img-settle" fetchpriority="high" decoding="async">
+              <span class="fiche-3d__tag">Vue 3D</span>
+            </button>
+            <figcaption>Salon, vue sur les toits</figcaption>
+          </figure>
+        <div class="lot-hero__panel">
+          <span class="eyebrow">Les Jardins de Sade · 21/23 rue Sade · Vieil Antibes</span>
+          <h1>Appartement Eucalyptus — T3 duplex à vendre au Vieil Antibes</h1>
+          <p class="statut statut--disponible">Disponible</p>
+          <p class="lot-page__price">595 000 € <small>FAI</small></p>
+          <span class="lot-card__type">T3 duplex · 2 chambres · terrasse · 3ᵉ étage</span>
+          <div class="lot-page__ctas">
+            <a class="btn btn--primary" href="/contact.html?ref=JDS-EUCALYPTUS">Demander le dossier</a>
+              <a class="btn btn--outline" href="/contact.html?ref=JDS-EUCALYPTUS">Visiter sur rendez-vous</a>
+          </div>
+          <p class="lot-hero__planlink"><button type="button">Agrandir le plan</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lot-page__content">
       <div class="container lot-page__grid">
         <div class="lot-page__main">
           <p class="lot-detail__intro">Appartement Eucalyptus — Provence contemporaine sous les toits. T3 duplex au 3ᵉ étage des Jardins de Sade, exposé Sud et Ouest avec terrasse de 5,20 m² et vue sur jardin : chambre en mezzanine de 15,55 m², atmosphère cosy et lumineuse.</p>
@@ -133,15 +155,7 @@
             </div>
           <div class="fiche-3d-grid">
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
-                <img src="/assets/img/sade/3d/eucalyptus-salon-800.webp" srcset="/assets/img/sade/3d/eucalyptus-salon-800.webp 800w, /assets/img/sade/3d/eucalyptus-salon-1152.webp 1152w" sizes="(max-width: 640px) 92vw, 400px"
-                     width="800" height="644" alt="Vue 3D — Salon, vue sur les toits" loading="lazy" decoding="async">
-                <span class="fiche-3d__tag">Vue 3D</span>
-              </button>
-              <figcaption>Salon, vue sur les toits</figcaption>
-            </figure>
-            <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="1">
                 <img src="/assets/img/sade/3d/eucalyptus-sam-800.webp" srcset="/assets/img/sade/3d/eucalyptus-sam-800.webp 800w, /assets/img/sade/3d/eucalyptus-sam-1264.webp 1264w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="537" alt="Vue 3D — Coin repas, accès terrasse" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">Vue 3D</span>
@@ -149,7 +163,7 @@
               <figcaption>Coin repas, accès terrasse</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="2">
                 <img src="/assets/img/sade/3d/eucalyptus-cuisine-800.webp" srcset="/assets/img/sade/3d/eucalyptus-cuisine-800.webp 800w, /assets/img/sade/3d/eucalyptus-cuisine-1200.webp 1200w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="512" alt="Vue 3D — Cuisine et escalier de la mezzanine" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">Vue 3D</span>
@@ -157,7 +171,7 @@
               <figcaption>Cuisine et escalier de la mezzanine</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="3">
                 <img src="/assets/img/sade/3d/eucalyptus-chambre-1-800.webp" srcset="/assets/img/sade/3d/eucalyptus-chambre-1-800.webp 800w, /assets/img/sade/3d/eucalyptus-chambre-1-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="Vue 3D — Chambre 1" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">Vue 3D</span>
@@ -165,7 +179,7 @@
               <figcaption>Chambre 1</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="4">
                 <img src="/assets/img/sade/3d/eucalyptus-chambre-2-800.webp" srcset="/assets/img/sade/3d/eucalyptus-chambre-2-800.webp 800w, /assets/img/sade/3d/eucalyptus-chambre-2-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="Vue 3D — Chambre en mezzanine" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">Vue 3D</span>
@@ -173,7 +187,7 @@
               <figcaption>Chambre en mezzanine</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="5">
                 <img src="/assets/img/sade/3d/eucalyptus-salle-bain-800.webp" srcset="/assets/img/sade/3d/eucalyptus-salle-bain-800.webp 800w, /assets/img/sade/3d/eucalyptus-salle-bain-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="Vue 3D — Salle de bains" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">Vue 3D</span>
@@ -293,6 +307,7 @@
   <script src="lots-data.js" defer></script>
   <script src="translations.js" defer></script>
   <script src="i18n.js" defer></script>
+  <script src="motion-lib.js" defer></script>
   <script src="main.js" defer></script>
   <script src="consent.js" defer></script>
 </body>

@@ -98,20 +98,42 @@
 
   <main class="lot-page" data-lot-page="JDS-EUCALYPTUS">
 
-    <section class="lot-page__head">
+    <section class="lot-page__head lot-page__head--compact">
       <div class="container">
         <nav class="lot-page__breadcrumb" aria-label="Sökväg">
           <a href="/sv/">Hem</a> › <a href="/sv/operations.html">Les Jardins de Sade</a> › <span aria-current="page">Eucalyptus</span>
         </nav>
-        <span class="eyebrow">Les Jardins de Sade · 21/23 rue Sade · Gamla stan i Antibes</span>
-        <h1>Eucalyptus — etagelägenhet med 3 rum och kök till salu i gamla stan i Antibes</h1>
-        <p class="statut statut--disponible">Ledig</p>
-        <p class="lot-page__price">595 000 € <small>inkl. mäklararvode</small></p>
-        <span class="lot-card__type">Etagelägenhet, 3 rok · 2 sovrum · terrass · 3 trappor upp</span>
       </div>
     </section>
 
-    <section>
+    <section class="lot-hero">
+      <div class="container lot-hero__grid">
+          <figure class="lot-hero__media">
+            <button type="button" class="lot-hero__btn" data-view-idx="0">
+              <img src="/assets/img/sade/3d/eucalyptus-salon-1152.webp" srcset="/assets/img/sade/3d/eucalyptus-salon-800.webp 800w, /assets/img/sade/3d/eucalyptus-salon-1152.webp 1152w"
+                   sizes="(max-width: 880px) 100vw, (max-width: 1280px) 56vw, 700px"
+                   width="800" height="644" alt="3D-vy — Vardagsrum med utsikt över taken"
+                   class="img-settle" fetchpriority="high" decoding="async">
+              <span class="fiche-3d__tag">3D-vy</span>
+            </button>
+            <figcaption>Vardagsrum med utsikt över taken</figcaption>
+          </figure>
+        <div class="lot-hero__panel">
+          <span class="eyebrow">Les Jardins de Sade · 21/23 rue Sade · Gamla stan i Antibes</span>
+          <h1>Eucalyptus — etagelägenhet med 3 rum och kök till salu i gamla stan i Antibes</h1>
+          <p class="statut statut--disponible">Ledig</p>
+          <p class="lot-page__price">595 000 € <small>inkl. mäklararvode</small></p>
+          <span class="lot-card__type">Etagelägenhet, 3 rok · 2 sovrum · terrass · 3 trappor upp</span>
+          <div class="lot-page__ctas">
+            <a class="btn btn--primary" href="/sv/contact.html?ref=JDS-EUCALYPTUS">Beställ prospektet</a>
+              <a class="btn btn--outline" href="/sv/contact.html?ref=JDS-EUCALYPTUS">Visning efter överenskommelse</a>
+          </div>
+          <p class="lot-hero__planlink"><button type="button">Förstora planritningen</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lot-page__content">
       <div class="container lot-page__grid">
         <div class="lot-page__main">
           <p class="lot-detail__intro">Lägenheten Eucalyptus — nutida Provence under takåsarna. Etagelägenhet med två sovrum tre trappor upp i Les Jardins de Sade, i söder- och västerläge med terrass på 5,20 m² och utsikt mot trädgården: sovloft på 15,55 m², ombonad och ljus atmosfär.</p>
@@ -133,15 +155,7 @@
             </div>
           <div class="fiche-3d-grid">
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
-                <img src="/assets/img/sade/3d/eucalyptus-salon-800.webp" srcset="/assets/img/sade/3d/eucalyptus-salon-800.webp 800w, /assets/img/sade/3d/eucalyptus-salon-1152.webp 1152w" sizes="(max-width: 640px) 92vw, 400px"
-                     width="800" height="644" alt="3D-vy — Vardagsrum med utsikt över taken" loading="lazy" decoding="async">
-                <span class="fiche-3d__tag">3D-vy</span>
-              </button>
-              <figcaption>Vardagsrum med utsikt över taken</figcaption>
-            </figure>
-            <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="1">
                 <img src="/assets/img/sade/3d/eucalyptus-sam-800.webp" srcset="/assets/img/sade/3d/eucalyptus-sam-800.webp 800w, /assets/img/sade/3d/eucalyptus-sam-1264.webp 1264w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="537" alt="3D-vy — Matplats med utgång till terrassen" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -149,7 +163,7 @@
               <figcaption>Matplats med utgång till terrassen</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="2">
                 <img src="/assets/img/sade/3d/eucalyptus-cuisine-800.webp" srcset="/assets/img/sade/3d/eucalyptus-cuisine-800.webp 800w, /assets/img/sade/3d/eucalyptus-cuisine-1200.webp 1200w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="512" alt="3D-vy — Kök och trappa till loftet" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -157,7 +171,7 @@
               <figcaption>Kök och trappa till loftet</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="3">
                 <img src="/assets/img/sade/3d/eucalyptus-chambre-1-800.webp" srcset="/assets/img/sade/3d/eucalyptus-chambre-1-800.webp 800w, /assets/img/sade/3d/eucalyptus-chambre-1-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-vy — Sovrum 1" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -165,7 +179,7 @@
               <figcaption>Sovrum 1</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="4">
                 <img src="/assets/img/sade/3d/eucalyptus-chambre-2-800.webp" srcset="/assets/img/sade/3d/eucalyptus-chambre-2-800.webp 800w, /assets/img/sade/3d/eucalyptus-chambre-2-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-vy — Sovloft" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -173,7 +187,7 @@
               <figcaption>Sovloft</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="5">
                 <img src="/assets/img/sade/3d/eucalyptus-salle-bain-800.webp" srcset="/assets/img/sade/3d/eucalyptus-salle-bain-800.webp 800w, /assets/img/sade/3d/eucalyptus-salle-bain-1376.webp 1376w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="447" alt="3D-vy — Badrum" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-vy</span>
@@ -293,6 +307,7 @@
   <script src="/lots-data.js" defer></script>
   <script src="/translations.js" defer></script>
   <script src="/i18n.js" defer></script>
+  <script src="/motion-lib.js" defer></script>
   <script src="/main.js" defer></script>
   <script src="/consent.js" defer></script>
 </body>

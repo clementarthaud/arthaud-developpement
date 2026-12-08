@@ -203,6 +203,24 @@ const AD = (function () {
 })();
 
 
+/* ---------- 4b. SETTLE (Motion) — l'image d'architecture se pose ----------
+   Une seule fois, à l'entrée du visuel : échelle 1.025 → 1 en 600 ms dans un
+   cadre fixe. Jamais combiné au reveal (un élément = une seule animation).
+   Sans Motion, sans JS ou en mouvement réduit : image affichée telle quelle. */
+(function () {
+  const M = window.ADMotion;
+  if (!M || !M.inView || !M.animate) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const imgs = document.querySelectorAll('.img-settle');
+  if (!imgs.length) return;
+  imgs.forEach(img => { img.style.transform = 'scale(1.025)'; });
+  M.inView('.img-settle', (el) => {
+    M.animate(el, { transform: 'scale(1)' }, { duration: 0.6, easing: [0.33, 1, 0.68, 1] });
+    // une seule exécution par visuel : pas de retour
+  }, { amount: 0.35 });
+})();
+
+
 /* ---------- 5. STATUTS — badges alimentés par lots-data ---------- */
 (function () {
   const cards = document.querySelectorAll('.lot-card[data-ref]');
@@ -275,13 +293,32 @@ const AD = (function () {
   function apply(updateUrl) {
     const st = fStatut.value, ty = fType.value, bu = fBudget.value, su = fSurface.value;
     const cards = grid.querySelectorAll('.lot-card');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let shown = 0;
 
     cards.forEach(c => {
       const lot = AD.byRef[c.dataset.ref] || {};
       const ok = matches(lot, c, st, ty, bu, su);
+      const wasHidden = c.hidden;
       c.hidden = !ok;
+      // Transition courte et interruptible : seules les cartes qui
+      // apparaissent s'animent (200 ms, décalage léger, plafonné).
+      if (ok && wasHidden && !reduced) {
+        c.classList.remove('is-entering');
+        void c.offsetWidth; // redémarre l'animation si un filtre s'enchaîne
+        c.style.animationDelay = Math.min(shown * 30, 180) + 'ms';
+        c.classList.add('is-entering');
+        c.addEventListener('animationend', () => {
+          c.classList.remove('is-entering');
+          c.style.animationDelay = '';
+        }, { once: true });
+      }
       if (ok) shown++;
+    });
+
+    // Filtre appliqué : repère visuel sur chaque sélecteur actif
+    [fStatut, fType, fBudget, fSurface].forEach(el => {
+      el.closest('.filter-select')?.classList.toggle('is-active', !!el.value);
     });
 
     const filtered = st || ty || bu || su;
@@ -572,14 +609,16 @@ const ADLightbox = (function () {
     lb.classList.add('is-open');
     document.body.classList.add('lightbox-open');
     update();
-    closeBtn.focus();
+    // Après recalcul de style : tant que la visibilité n'est pas appliquée,
+    // le bouton refuse le focus.
+    requestAnimationFrame(() => closeBtn.focus());
   }
 
   // Compatibilité galeries statiques (réalisations / opérations)
   function openFromDom(trigger, scopeEl) {
     let scope = scopeEl;
     if (!scope) {
-      if (trigger.closest('.op-row__media')) {
+      if (trigger.closest('.op-row__media, .op-hero')) {
         const block = trigger.closest('.op-block');
         scope = block ? block.querySelector('.gallery-strip') : null;
       } else {
@@ -587,15 +626,21 @@ const ADLightbox = (function () {
              || trigger.closest('.gallery-strip');
       }
     }
-    const imgs = scope ? Array.from(scope.querySelectorAll('img')) : [trigger];
+    let imgs = scope ? Array.from(scope.querySelectorAll('img')) : [trigger];
+    let idx = imgs.indexOf(trigger);
+    if (idx < 0) {
+      // L'image cliquée n'est pas dans la galerie de référence : on la
+      // retrouve par sa source, sinon on la place en tête de série.
+      const src = trigger.dataset.full || trigger.currentSrc || trigger.src;
+      idx = imgs.findIndex(i => (i.dataset.full || i.currentSrc || i.src) === src);
+      if (idx < 0) { imgs = [trigger, ...imgs]; idx = 0; }
+    }
     const items = imgs.map(i => ({
       src: i.dataset.full || i.currentSrc || i.src,
       srcset: i.dataset.fullSrcset || '',
       alt: i.alt || '',
       caption: i.dataset.caption || i.alt || ''
     }));
-    let idx = imgs.indexOf(trigger);
-    if (idx < 0) idx = 0;
     openItems(items, idx);
   }
 
@@ -614,7 +659,7 @@ const ADLightbox = (function () {
   function next() { if (currentSet.length) { currentIdx = (currentIdx + 1) % currentSet.length; update(); } }
   function prev() { if (currentSet.length) { currentIdx = (currentIdx - 1 + currentSet.length) % currentSet.length; update(); } }
 
-  document.querySelectorAll('.gallery-strip__item img, .op-row__media img').forEach(img => {
+  document.querySelectorAll('.gallery-strip__item img, .op-row__media img, .op-hero img').forEach(img => {
     img.style.cursor = 'zoom-in';
     img.addEventListener('click', (e) => { e.preventDefault(); openFromDom(img); });
   });
@@ -1089,11 +1134,19 @@ const ADLightbox = (function () {
   }));
 
   if (planItem) {
-    root.querySelectorAll('.fiche-plan, .fiche-notice__cta').forEach(el =>
+    root.querySelectorAll('.fiche-plan, .fiche-notice__cta, .lot-hero__planlink button, .lot-hero__btn--plan').forEach(el =>
       el.addEventListener('click', () => ADLightbox.open([planItem], 0)));
   }
-  root.querySelectorAll('.fiche-3d__btn').forEach((btn, i) =>
-    btn.addEventListener('click', () => ADLightbox.open(viewItems, i)));
+  // La perspective d'ouverture et la grille partagent la même série de vues :
+  // chaque bouton porte l'index réel de sa vue (data-view-idx).
+  const idxBtns = root.querySelectorAll('[data-view-idx]');
+  if (idxBtns.length) {
+    idxBtns.forEach(btn =>
+      btn.addEventListener('click', () => ADLightbox.open(viewItems, parseInt(btn.dataset.viewIdx, 10) || 0)));
+  } else {
+    root.querySelectorAll('.fiche-3d__btn').forEach((btn, i) =>
+      btn.addEventListener('click', () => ADLightbox.open(viewItems, i)));
+  }
 
   const docImgs = Array.from(root.querySelectorAll('.fiche-doc__btn img'));
   const docItems = docImgs.map(img => ({

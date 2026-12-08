@@ -98,20 +98,42 @@
 
   <main class="lot-page" data-lot-page="JDS-MYRTE">
 
-    <section class="lot-page__head">
+    <section class="lot-page__head lot-page__head--compact">
       <div class="container">
         <nav class="lot-page__breadcrumb" aria-label="Brødsmulesti">
           <a href="/nb/">Hjem</a> › <a href="/nb/operations.html">Les Jardins de Sade</a> › <span aria-current="page">Myrte</span>
         </nav>
-        <span class="eyebrow">Les Jardins de Sade · Rue Sade 21/23 · Gamlebyen i Antibes</span>
-        <h1>Myrte — 2-roms leilighet til salgs i gamlebyen i Antibes</h1>
-        <p class="statut statut--disponible">Ledig</p>
-        <p class="lot-page__price">395 000 € <small>inkl. meglerhonorar</small></p>
-        <span class="lot-card__type">2-roms · 1 soverom · terrasse · 2 etasjer opp</span>
       </div>
     </section>
 
-    <section>
+    <section class="lot-hero">
+      <div class="container lot-hero__grid">
+          <figure class="lot-hero__media">
+            <button type="button" class="lot-hero__btn" data-view-idx="0">
+              <img src="/assets/img/sade/3d/myrte-sejour-896.webp" srcset="/assets/img/sade/3d/myrte-sejour-800.webp 800w, /assets/img/sade/3d/myrte-sejour-896.webp 896w"
+                   sizes="(max-width: 880px) 100vw, (max-width: 1280px) 56vw, 700px"
+                   width="800" height="1071" alt="3D-visning — Stue og spiseplass"
+                   class="img-settle" fetchpriority="high" decoding="async">
+              <span class="fiche-3d__tag">3D-visning</span>
+            </button>
+            <figcaption>Stue og spiseplass</figcaption>
+          </figure>
+        <div class="lot-hero__panel">
+          <span class="eyebrow">Les Jardins de Sade · Rue Sade 21/23 · Gamlebyen i Antibes</span>
+          <h1>Myrte — 2-roms leilighet til salgs i gamlebyen i Antibes</h1>
+          <p class="statut statut--disponible">Ledig</p>
+          <p class="lot-page__price">395 000 € <small>inkl. meglerhonorar</small></p>
+          <span class="lot-card__type">2-roms · 1 soverom · terrasse · 2 etasjer opp</span>
+          <div class="lot-page__ctas">
+            <a class="btn btn--primary" href="/nb/contact.html?ref=JDS-MYRTE">Få tilsendt prospektet</a>
+              <a class="btn btn--outline" href="/nb/contact.html?ref=JDS-MYRTE">Visning etter avtale</a>
+          </div>
+          <p class="lot-hero__planlink"><button type="button">Forstørr plantegningen</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lot-page__content">
       <div class="container lot-page__grid">
         <div class="lot-page__main">
           <p class="lot-detail__intro">Leiligheten Myrte — middelhavsinspirasjon, friske og naturlige toner. Leilighet med ett soverom to etasjer opp i Les Jardins de Sade, vendt mot sør og vest med terrasse på 5,20 m² og utsikt mot hagen: stue på 15,30 m², lyst soverom.</p>
@@ -133,15 +155,7 @@
             </div>
           <div class="fiche-3d-grid">
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
-                <img src="/assets/img/sade/3d/myrte-sejour-800.webp" srcset="/assets/img/sade/3d/myrte-sejour-800.webp 800w, /assets/img/sade/3d/myrte-sejour-896.webp 896w" sizes="(max-width: 640px) 92vw, 400px"
-                     width="800" height="1071" alt="3D-visning — Stue og spiseplass" loading="lazy" decoding="async">
-                <span class="fiche-3d__tag">3D-visning</span>
-              </button>
-              <figcaption>Stue og spiseplass</figcaption>
-            </figure>
-            <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="1">
                 <img src="/assets/img/sade/3d/myrte-chambre-800.webp" srcset="/assets/img/sade/3d/myrte-chambre-800.webp 800w, /assets/img/sade/3d/myrte-chambre-1448.webp 1448w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="600" alt="3D-visning — Soverom" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -149,7 +163,7 @@
               <figcaption>Soverom</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="2">
                 <img src="/assets/img/sade/3d/myrte-chambre-2-800.webp" srcset="/assets/img/sade/3d/myrte-chambre-2-800.webp 800w, /assets/img/sade/3d/myrte-chambre-2-1448.webp 1448w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="600" alt="3D-visning — Soverom, mot garderoben" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -157,7 +171,7 @@
               <figcaption>Soverom, mot garderoben</figcaption>
             </figure>
             <figure class="fiche-3d">
-              <button type="button" class="fiche-3d__btn">
+              <button type="button" class="fiche-3d__btn" data-view-idx="3">
                 <img src="/assets/img/sade/3d/myrte-salle-eau-800.webp" srcset="/assets/img/sade/3d/myrte-salle-eau-800.webp 800w, /assets/img/sade/3d/myrte-salle-eau-1448.webp 1448w" sizes="(max-width: 640px) 92vw, 400px"
                      width="800" height="600" alt="3D-visning — Bad med dusj" loading="lazy" decoding="async">
                 <span class="fiche-3d__tag">3D-visning</span>
@@ -278,6 +292,7 @@
   <script src="/lots-data.js" defer></script>
   <script src="/translations.js" defer></script>
   <script src="/i18n.js" defer></script>
+  <script src="/motion-lib.js" defer></script>
   <script src="/main.js" defer></script>
   <script src="/consent.js" defer></script>
 </body>
