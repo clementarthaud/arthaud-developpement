@@ -1,0 +1,12 @@
+{
+  "thym":       { "ref": "JDS-THYM",       "surfplan": "29,35 m²", "exclTerr": false, "floorKey": "feat.floor.r2",     "vue": "place", "expoKey": null,           "outdoor": false, "sejour": "14,65 m²" },
+  "myrte":      { "ref": "JDS-MYRTE",      "surfplan": "27,30 m²", "exclTerr": true,  "floorKey": "feat.floor.r2",     "vue": null,    "expoKey": "feat.expo.so", "outdoor": true,  "sejour": "15,30 m²" },
+  "figuier":    { "ref": "JDS-FIGUIER",    "surfplan": "88,10 m²", "exclTerr": false, "floorKey": "feat.floor.r3",     "vue": null,    "expoKey": "feat.expo.sud","outdoor": false, "sejour": "39,20 m²" },
+  "jasmin":     { "ref": "JDS-JASMIN",     "surfplan": "43,80 m²", "exclTerr": false, "floorKey": "feat.floor.r3",     "vue": "place", "expoKey": null,           "outdoor": false, "sejour": null },
+  "eucalyptus": { "ref": "JDS-EUCALYPTUS", "surfplan": "45,60 m²", "exclTerr": true,  "floorKey": "feat.floor.r3mezz", "vue": null,    "expoKey": "feat.expo.so", "outdoor": true,  "sejour": null },
+  "cypres":     { "ref": "JDS-CYPRES",     "surfplan": "74,70 m²", "exclTerr": false, "floorKey": "feat.floor.r1",     "vue": null,    "expoKey": "feat.expo.sud","outdoor": false, "sejour": "35,20 m²" },
+  "romarin":    { "ref": "JDS-ROMARIN",    "surfplan": "30,70 m²", "exclTerr": false, "floorKey": "feat.floor.r1",     "vue": "place", "expoKey": null,           "outdoor": false, "sejour": "15,50 m²" },
+  "lavande":    { "ref": "JDS-LAVANDE",    "surfplan": "27,75 m²", "exclTerr": true, "floorKey": "feat.floor.r1",     "vue": null,    "expoKey": "feat.expo.so", "outdoor": true,  "sejour": "15,95 m²" },
+  "commerce-1": { "ref": "JDS-COM-1", "surfvKey": "lot.com1.surfv", "reserveKey": "lot.com1.reserve", "priceKey": "lot.com1.price", "monthKey": "stock.com1.month" },
+  "commerce-2": { "ref": "JDS-COM-2", "surfvKey": "lot.com2.surfv", "reserveKey": "lot.com2.reserve", "priceKey": "lot.com2.price", "monthKey": "stock.com2.month" }
+}

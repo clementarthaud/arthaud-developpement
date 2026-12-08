@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Consent Mode v2 (RGPD) — doit s'exécuter AVANT le chargement de gtag -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    // Persistance : rejoue le consentement accepté lors d'une visite précédente,
+    // avant le chargement de gtag, pour que l'état "granted" soit pris en compte au plus tôt.
+    try {
+      if (localStorage.getItem('arthaud_consent') === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18211003118"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'AW-18211003118');
+  </script>
+
+  <title>Arthaud Développement — Property developer in Antibes · Antibes Old Town &amp; Nice</title>
+  <meta name="description" content="Arthaud Développement restores character buildings in Antibes Old Town and Nice. Current development: Les Jardins de Sade — renovated apartments for sale at 21/23 rue Sade, Old Antibes.">
+  <meta name="theme-color" content="#FAFAF7">
+  <meta name="google-site-verification" content="bWI9-2ILe3xhB3SdEOzaAUgIBRg1nIc6jAWZ0D2eUNs" />
+
+  <link rel="preload" as="image" href="/assets/img/hero-poster.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Syne:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <!-- seo:head -->
+  <link rel="canonical" href="https://www.arthaud-developpement.fr/en/">
+  <link rel="alternate" hreflang="fr" href="https://www.arthaud-developpement.fr/">
+  <link rel="alternate" hreflang="en" href="https://www.arthaud-developpement.fr/en/">
+  <link rel="alternate" hreflang="de" href="https://www.arthaud-developpement.fr/de/">
+  <link rel="alternate" hreflang="sv" href="https://www.arthaud-developpement.fr/sv/">
+  <link rel="alternate" hreflang="nb" href="https://www.arthaud-developpement.fr/nb/">
+  <link rel="alternate" hreflang="x-default" href="https://www.arthaud-developpement.fr/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arthaud Développement">
+  <meta property="og:title" content="Arthaud Développement — Property developer in Antibes · Antibes Old Town &amp; Nice">
+  <meta property="og:description" content="Arthaud Développement restores character buildings in Antibes Old Town and Nice. Current development: Les Jardins de Sade — renovated apartments for sale at 21/23 rue Sade, Old Antibes.">
+  <meta property="og:url" content="https://www.arthaud-developpement.fr/en/">
+  <meta property="og:image" content="https://www.arthaud-developpement.fr/assets/img/sade/render-1600.webp">
+  <meta property="og:locale" content="en_GB">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Arthaud Développement", "url": "https://www.arthaud-developpement.fr/", "email": "contact@arthaud-developpement.fr", "logo": "https://www.arthaud-developpement.fr/assets/img/sade/render-1600.webp", "address": {"@type": "PostalAddress", "addressLocality": "Antibes", "addressCountry": "FR"}, "areaServed": ["Antibes", "Nice"]}</script>
+  <!-- /seo:head -->
+</head>
+<body>
+
+  <header id="site-header" class="header header--transparent">
+    <div class="container header__inner">
+      <a href="/en/" class="logo" aria-label="Arthaud Développement — accueil">
+        Arthaud Développement
+        <small data-i18n="logo.tagline">Property developer · French Riviera</small>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" data-i18n-aria="menu.open" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="main-nav" class="nav" aria-label="Navigation principale">
+        <a href="/en/" class="active" data-i18n="nav.home">Home</a>
+        <a href="/en/operations.html" data-i18n="nav.operations">Current projects</a>
+        <a href="/en/stock.html" data-i18n="nav.stock">For sale</a>
+        <a href="/en/realisations.html" data-i18n="nav.realisations">Past projects</a>
+        <a href="/en/contact.html" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <!-- lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Choose a language">English</summary>
+        <ul class="lang-switch__list">
+          <li><a href="/" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="/en/" lang="en" hreflang="en" aria-current="true">English</a></li>
+          <li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="/sv/" lang="sv" hreflang="sv">Svenska</a></li>
+          <li><a href="/nb/" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+        </ul>
+      </details>
+      <!-- /lang-switch -->
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" aria-label="Présentation Arthaud Développement">
+      <div class="hero__media" aria-hidden="true">
+        <img src="/assets/img/hero-poster.jpg" alt="" loading="eager" decoding="async" fetchpriority="high" class="is-active">
+        <video src="/assets/videos/hero-1.mp4" poster="/assets/img/hero-poster.jpg" muted playsinline autoplay preload="auto"></video>
+        <video src="/assets/videos/hero-2.mp4" muted playsinline preload="auto"></video>
+        <video src="/assets/videos/hero-3.mp4" muted playsinline preload="auto"></video>
+      </div>
+
+      <div class="container hero__inner">
+        <span class="eyebrow" data-i18n="home.hero.eyebrow">Heritage restoration · French Riviera</span>
+        <h1 data-i18n="home.hero.h1">Bringing Mediterranean stone back to life.</h1>
+        <p data-i18n="home.hero.p">We restore exceptional buildings in the heart of Antibes Old Town and on the French Riviera, turning them into singular places to live — thoughtfully designed and sold made-to-measure.</p>
+        <div class="hero__cta">
+          <a href="/en/operations.html" class="btn btn--light" data-i18n="home.hero.cta1">Discover our projects</a>
+          <a href="/en/stock.html?statut=disponible" class="btn btn--ghost" data-i18n="home.hero.cta2">See the 5 available apartments</a>
+        </div>
+      </div>
+
+      <span class="hero__scroll" data-i18n="home.hero.scroll">Scroll</span>
+    </section>
+
+    <section class="tiles">
+      <div class="container">
+        <div class="section-head section-head--minimal reveal">
+          <span class="eyebrow" data-i18n="home.tiles.eyebrow">Explore</span>
+        </div>
+
+        <div class="tiles__grid">
+
+          <a href="/en/operations.html" class="tile reveal" aria-label="Découvrir les opérations en cours">
+            <img src="/assets/img/sade/render-800.webp" alt="" class="tile__img" width="800" height="450" loading="lazy">
+            <div class="tile__body">
+              <span class="eyebrow" data-i18n="home.tile1.eb">Current projects</span>
+              <h3 data-i18n="home.tile1.h3">Ongoing projects</h3>
+              <span class="tile__arrow">
+                <span data-i18n="home.tile1.cta">Discover</span>
+                <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m0 0L13 1m4 4l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a href="/en/stock.html" class="tile reveal" aria-label="Voir les biens disponibles à la vente">
+            <img src="/assets/img/sade/3d/cypres-sejour-800.webp" alt="" class="tile__img" width="800" height="447" loading="lazy">
+            <div class="tile__body">
+              <span class="eyebrow" data-i18n="home.tile2.eb">For sale</span>
+              <h3 data-i18n="home.tile2.h3">Available properties</h3>
+              <span class="tile__arrow">
+                <span data-i18n="home.tile2.cta">Browse</span>
+                <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m0 0L13 1m4 4l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <a href="/en/realisations.html" class="tile reveal" aria-label="Voir les réalisations livrées">
+            <img src="/assets/img/realisations/petit-four/photo-1.jpg" alt="" class="tile__img" loading="lazy">
+            <div class="tile__body">
+              <span class="eyebrow" data-i18n="home.tile3.eb">Past projects</span>
+              <h3 data-i18n="home.tile3.h3">Delivered projects</h3>
+              <span class="tile__arrow">
+                <span data-i18n="home.tile3.cta">Visit</span>
+                <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M1 5h16m0 0L13 1m4 4l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="about-band" aria-label="À propos d'Arthaud Développement">
+      <div class="container">
+        <div class="about-band__grid">
+
+          <div class="about-band__img reveal">
+            <img src="/assets/img/sade/facade-800.webp"
+                 srcset="/assets/img/sade/facade-800.webp 800w, /assets/img/sade/facade-1600.webp 1600w"
+                 sizes="(max-width: 880px) 100vw, 50vw"
+                 width="800" height="450"
+                 alt="Façade restaurée du Vieil Antibes — opération Arthaud Développement" loading="lazy">
+          </div>
+
+          <div class="about-band__text reveal">
+            <span class="eyebrow" data-i18n="home.about.eb">Our approach</span>
+            <h2 data-i18n="home.about.h2">The character of the past, thoughtfully reimagined.</h2>
+            <p data-i18n="home.about.p1">From the historic centre of Antibes and its surroundings, we breathe new life into character buildings and places through complete restructurings designed to reveal the full potential of historic architecture — with the occasional project carried out elsewhere on the French Riviera.</p>
+            <p data-i18n="home.about.p2">Each project involves in-depth work on volumes, light and the optimisation of spaces, to create places that are more coherent, elegant and lasting, while respecting the original architectural identity.</p>
+            <p data-i18n="home.about.p3">We pay particular attention to the choice of materials, heritage details and finishes, in order to preserve the charm and authenticity of each place. Every buyer also benefits from personalised guidance, allowing spaces and finishes to be tailored to design a truly bespoke home.</p>
+            <p class="signature" data-i18n="home.about.sig">— Restore, restructure, reveal.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band">
+      <div class="container container--narrow">
+        <span class="eyebrow reveal" data-i18n="home.cb.eb">A purchase project</span>
+        <h2 class="reveal" data-i18n="home.cb.h2">Let's discuss your search.</h2>
+        <p class="reveal" data-i18n="home.cb.p">Looking for a pied-à-terre in Antibes Old Town, a heritage investment or an exceptional commercial space on the French Riviera? We take the time to listen before suggesting the right property.</p>
+        <a href="/en/contact.html" class="btn btn--light reveal" data-i18n="home.cb.cta">Write to us</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__intro">
+          <span class="logo">Arthaud Développement<small data-i18n="logo.tagline">Property developer · French Riviera</small></span>
+          <p data-i18n="footer.intro">Heritage restoration of exceptional buildings between Antibes Old Town and the French Riviera.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.navigate">Navigate</h4>
+          <ul>
+            <li><a href="/en/" data-i18n="nav.home">Home</a></li>
+            <li><a href="/en/operations.html" data-i18n="nav.operations">Current projects</a></li>
+            <li><a href="/en/stock.html" data-i18n="nav.stock">For sale</a></li>
+            <li><a href="/en/realisations.html" data-i18n="nav.realisations">Past projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <ul>
+            <li><a href="mailto:contact@arthaud-developpement.fr">contact@arthaud-developpement.fr</a></li>
+            <li><a href="/en/contact.html" data-i18n="footer.tailored">Tailored request</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.territories">Locations</h4>
+          <ul>
+            <li data-i18n="footer.t1">Antibes — Old Town</li>
+            <li data-i18n="footer.t2">Nice — French Riviera</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span data-i18n="footer.copy">© 2026 Arthaud Développement. All rights reserved.</span>
+        <span data-i18n="footer.legal">Legal notice · Privacy policy</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/lots-data.js" defer></script>
+  <script src="/translations.js" defer></script>
+  <script src="/i18n.js" defer></script>
+  <script src="/main.js" defer></script>
+  <script src="/consent.js" defer></script>
+</body>
+</html>

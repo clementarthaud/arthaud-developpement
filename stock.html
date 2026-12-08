@@ -37,15 +37,32 @@
     gtag('config', 'AW-18211003118');
   </script>
 
-  <title data-i18n-title="stock.title">Biens disponibles · Stock · Arthaud Développement</title>
-  <meta name="description" content="Découvrez nos biens disponibles à la vente : appartements rénovés, lots neufs et commerces à louer des opérations Les Jardins de Sade et 25 rue Sade (Vue Place Nationale).">
+  <title>Appartements à vendre au Vieil Antibes &amp; commerces à louer · Arthaud Développement</title>
+  <meta name="description" content="Les Jardins de Sade, 21/23 rue Sade au Vieil Antibes : 5 appartements rénovés disponibles avec plans indice D et vues 3D, 3 lots sous offre et 2 commerces à louer. Demandez le dossier du lot qui vous intéresse.">
   <meta name="theme-color" content="#FAFAF7">
   <meta name="google-site-verification" content="bWI9-2ILe3xhB3SdEOzaAUgIBRg1nIc6jAWZ0D2eUNs" />
 
+  <link rel="preload" as="image" href="assets/img/sade/3d/thym-salon-800.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Syne:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- seo:head -->
+  <link rel="canonical" href="https://www.arthaud-developpement.fr/stock.html">
+  <link rel="alternate" hreflang="fr" href="https://www.arthaud-developpement.fr/stock.html">
+  <link rel="alternate" hreflang="en" href="https://www.arthaud-developpement.fr/en/stock.html">
+  <link rel="alternate" hreflang="de" href="https://www.arthaud-developpement.fr/de/stock.html">
+  <link rel="alternate" hreflang="sv" href="https://www.arthaud-developpement.fr/sv/stock.html">
+  <link rel="alternate" hreflang="nb" href="https://www.arthaud-developpement.fr/nb/stock.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.arthaud-developpement.fr/en/stock.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arthaud Développement">
+  <meta property="og:title" content="Appartements à vendre au Vieil Antibes &amp; commerces à louer · Arthaud Développement">
+  <meta property="og:description" content="Les Jardins de Sade, 21/23 rue Sade au Vieil Antibes : 5 appartements rénovés disponibles avec plans indice D et vues 3D, 3 lots sous offre et 2 commerces à louer. Demandez le dossier du lot qui vous intéresse.">
+  <meta property="og:url" content="https://www.arthaud-developpement.fr/stock.html">
+  <meta property="og:image" content="https://www.arthaud-developpement.fr/assets/img/sade/render-1600.webp">
+  <meta property="og:locale" content="fr_FR">
+  <!-- /seo:head -->
 </head>
 <body>
 
@@ -53,7 +70,7 @@
     <div class="container header__inner">
       <a href="index.html" class="logo" aria-label="Arthaud Développement — accueil">
         Arthaud Développement
-        <small data-i18n="logo.tagline">Promotion immobilière · Côte d'Azur</small>
+        <small data-i18n="logo.tagline">Marchand de biens · Côte d'Azur</small>
       </a>
       <button id="menu-toggle" class="menu-toggle" data-i18n-aria="menu.open" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
@@ -65,6 +82,18 @@
         <a href="realisations.html" data-i18n="nav.realisations">Réalisations</a>
         <a href="contact.html" data-i18n="nav.contact">Contact</a>
       </nav>
+      <!-- lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Choix de la langue">Français</summary>
+        <ul class="lang-switch__list">
+          <li><a href="/stock.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
+          <li><a href="/en/stock.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="/de/stock.html" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="/sv/stock.html" lang="sv" hreflang="sv">Svenska</a></li>
+          <li><a href="/nb/stock.html" lang="nb" hreflang="nb">Norsk bokmål</a></li>
+        </ul>
+      </details>
+      <!-- /lang-switch -->
     </div>
   </header>
 
@@ -73,8 +102,8 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow reveal" data-i18n="stock.hero.eb">Biens disponibles</span>
-        <h1 class="reveal" data-i18n="stock.hero.h1">Le stock du moment.</h1>
-        <p class="reveal" data-i18n="stock.hero.p">Tous les lots en vente, du studio aux quatre-pièces, présentés avec leurs plans, surfaces et prix. Filtrez par opération, typologie, budget ou surface — et demandez l'information sur celui qui retient votre attention.</p>
+        <h1 class="reveal" data-i18n="stock.hero.h1">Appartements à vendre au Vieil Antibes.</h1>
+        <p class="reveal" data-i18n="stock.hero.p">Les lots des Jardins de Sade, présentés avec leurs vues 3D, leurs plans indice D, leurs surfaces et leurs prix. Filtrez par disponibilité, typologie, budget ou surface — et demandez le dossier de celui qui retient votre attention.</p>
       </div>
     </section>
 
@@ -84,29 +113,30 @@
         <span class="stock-filters__label" data-i18n="stock.filters.label">Affiner</span>
 
         <div class="filter-select">
-          <label for="f-operation" class="sr-only">Opération</label>
-          <select id="f-operation">
-            <option value="" data-i18n="stock.f.op.all">Toutes les opérations</option>
-            <option value="jardins-sade">Les Jardins de Sade</option>
-            <option value="25-sade">25 rue Sade</option>
+          <label for="f-statut" class="sr-only" data-i18n="stock.f.statut.sr">Disponibilité</label>
+          <select id="f-statut">
+            <option value="" data-i18n="stock.f.statut.all">Tous les biens</option>
+            <option value="disponible" data-i18n="stock.f.statut.dispo">Appartements disponibles</option>
+            <option value="offre" data-i18n="stock.f.statut.offre">Sous offre</option>
+            <option value="commerce" data-i18n="stock.f.statut.com">Commerces à louer</option>
           </select>
         </div>
 
         <div class="filter-select">
-          <label for="f-type" class="sr-only">Typologie</label>
+          <label for="f-type" class="sr-only" data-i18n="stock.f.type.sr">Typologie</label>
           <select id="f-type">
             <option value="" data-i18n="stock.f.type.all">Toutes typologies</option>
-            <option value="T2">T2</option>
-            <option value="T3">T3</option>
-            <option value="T4">T4</option>
+            <option value="T2" data-i18n="stock.f.type.t2">T2</option>
+            <option value="T3" data-i18n="stock.f.type.t3">T3</option>
+            <option value="T4" data-i18n="stock.f.type.t4">T4</option>
             <option value="commerce" data-i18n="stock.f.type.com">Commerce</option>
           </select>
         </div>
 
         <div class="filter-select">
-          <label for="f-budget" class="sr-only">Budget</label>
+          <label for="f-budget" class="sr-only" data-i18n="stock.f.budget.sr">Budget d'achat</label>
           <select id="f-budget">
-            <option value="" data-i18n="stock.f.budget.all">Tous budgets</option>
+            <option value="" data-i18n="stock.f.budget.all">Tous budgets d'achat</option>
             <option value="inf-400k" data-i18n="stock.f.budget.1">Moins de 400 000 €</option>
             <option value="400k-700k" data-i18n="stock.f.budget.2">400 000 à 700 000 €</option>
             <option value="700k-1m" data-i18n="stock.f.budget.3">700 000 € à 1 M€</option>
@@ -115,7 +145,7 @@
         </div>
 
         <div class="filter-select">
-          <label for="f-surface" class="sr-only">Surface</label>
+          <label for="f-surface" class="sr-only" data-i18n="stock.f.surf.sr">Surface</label>
           <select id="f-surface">
             <option value="" data-i18n="stock.f.surf.all">Toutes surfaces</option>
             <option value="inf-40" data-i18n="stock.f.surf.1">Moins de 40 m²</option>
@@ -132,446 +162,402 @@
     <section style="padding-top: var(--space-7);">
       <div class="container">
 
-        <p id="stock-count" class="stock-count" aria-live="polite" data-i18n="stock.count">11 biens disponibles</p>
+        <p id="stock-count" class="stock-count" aria-live="polite">10 biens · 5 appartements disponibles · 3 sous offre · 2 commerces à louer</p>
 
         <div class="stock-grid" id="stock-grid">
 
-          <!-- ============== 25 RUE SADE — VUE PLACE NATIONALE (le plus achevé) ============== -->
-          <article class="lot-card reveal"
-            data-operation="25-sade" data-type="T3"
-            data-budget="400k-700k" data-surface="40-70" data-ref="SADE25-NORD">
+          <!-- ============== APPARTEMENTS DISPONIBLES ============== -->
+
+          <!-- THYM -->
+          <article class="lot-card reveal" data-ref="JDS-THYM"
+            data-type="T2" data-budget="inf-400k" data-surface="inf-40">
             <div class="lot-card__media lot-card__media--photo">
-              <span class="lot-card__floor">Vue Place Nationale</span>
-              <span class="lot-card__op">25 rue Sade</span>
-              <img src="assets/img/sade-25-nord/photo-1.png" alt="Appartement Vue Place Nationale — 25 rue Sade, Vieil Antibes" loading="lazy">
-            </div>
-            <div class="lot-card__body">
-              <span class="lot-card__type">T3 · Vue Place Nationale · Meublé</span>
-              <h3 class="lot-card__title">Appartement Vue Place Nationale</h3>
-              <ul class="lot-card__specs">
-                <li>51 m²</li>
-                <li>Vieil Antibes · Place Nationale</li>
-              </ul>
-              <p class="lot-card__price">539 000 € <small>FAI</small></p>
-              <p class="lot-card__status lot-card__status--reserved" data-i18n="stock.lot.compromis">Sous compromis</p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
-            </div>
-            <template class="lot-detail">
-              <p class="lot-detail__intro" data-i18n="lot.25sade.intro">Au cœur de la Place Nationale, ce T3 de 51 m² s'inscrit dans la réhabilitation soignée d'un immeuble de caractère du Vieil Antibes. Combles aménagés, vue directe sur la place, livré entièrement rénové, meublé et clé en main.</p>
-              <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 51 m²</li>
-                <li><strong>Typologie</strong> : T3 meublé</li>
-                <li><strong>Étage</strong> : dernier — combles aménagés</li>
-                <li><strong>Exposition / vue</strong> : Place Nationale</li>
-                <li><strong>État</strong> : entièrement rénové, prêt à habiter</li>
-                <li><strong>Prix</strong> : 539 000 € FAI</li>
-                <li><strong>Honoraires</strong> : à charge vendeur — proposé par l'Agence des Remparts</li>
-              </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade-25-nord/photo-1.png" alt="25 rue Sade — Vue Place Nationale, photo 1">
-                <img src="assets/img/sade-25-nord/photo-2.png" alt="25 rue Sade — Vue Place Nationale, photo 2">
-                <img src="assets/img/sade-25-nord/photo-3.png" alt="25 rue Sade — Vue Place Nationale, photo 3">
-              </div>
-            </template>
-          </article>
-
-
-          <!-- ============== JARDINS DE SADE — R+1 ============== -->
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="T3"
-            data-budget="700k-1m" data-surface="70-100" data-ref="JDS-CYPRES">
-            <div class="lot-card__media">
-              <span class="lot-card__floor">R+1</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-cypres.png" alt="Plan de l'appartement Cyprès — R+1 · Les Jardins de Sade" loading="lazy">
-            </div>
-            <div class="lot-card__body">
-              <span class="lot-card__type">T3 · 2 chambres · 2 salles d'eau</span>
-              <h3 class="lot-card__title">Appartement Cyprès — 1ᵉʳ étage</h3>
-              <ul class="lot-card__specs">
-                <li>74,90 m²</li>
-                <li>Sud · vue sur jardin</li>
-                <li>Antibes — Vieil Antibes</li>
-              </ul>
-              <p class="lot-card__price">890 000 € <small>FAI</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
-            </div>
-            <template class="lot-detail">
-              <p class="lot-detail__intro" data-i18n="lot.jds.cypres.intro">Appartement Cyprès — Provence contemporaine, élégance naturelle. Vaste T3 au 1ᵉʳ étage des Jardins de Sade : séjour de 35 m², deux chambres avec leurs salles d'eau, tonalités minérales et bois chaleureux.</p>
-              <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 74,90 m²</li>
-                <li><strong>Typologie</strong> : T3 — 2 chambres, 2 salles d'eau</li>
-                <li><strong>Étage</strong> : 1ᵉʳ — R+1</li>
-                <li><strong>Exposition</strong> : Sud — vue sur jardin</li>
-                <li><strong>Séjour</strong> : 35,20 m²</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Proposé par</strong> : l'Agence des Remparts</li>
-                <li><strong>Prix</strong> : 890 000 € FAI</li>
-              </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-cypres.png" alt="Plan de l'appartement Cyprès — R+1">
-                <img src="assets/img/sade/ambiance/ambiance-cypres.jpg" alt="Planche d'ambiance — Appartement Cyprès">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
-            </template>
-          </article>
-
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="T2"
-            data-budget="inf-400k" data-surface="inf-40" data-ref="JDS-ROMARIN">
-            <div class="lot-card__media">
-              <span class="lot-card__floor">R+1</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-romarin.png" alt="Plan de l'appartement Romarin — R+1 · Les Jardins de Sade" loading="lazy">
-            </div>
-            <div class="lot-card__body">
-              <span class="lot-card__type">T2 · 1 chambre</span>
-              <h3 class="lot-card__title">Appartement Romarin — 1ᵉʳ étage</h3>
-              <ul class="lot-card__specs">
-                <li>30,65 m²</li>
-                <li>Vue sur la place Nationale</li>
-                <li>Antibes — Vieil Antibes</li>
-              </ul>
-              <p class="lot-card__price">350 000 € <small>FAI</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
-            </div>
-            <template class="lot-detail">
-              <p class="lot-detail__intro" data-i18n="lot.jds.romarin.intro">Appartement Romarin — esprit méditerranéen aux accents de garrigue. T2 au 1ᵉʳ étage des Jardins de Sade : séjour de 15,50 m², chambre paisible, matières naturelles et tonalités végétales.</p>
-              <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 30,65 m²</li>
-                <li><strong>Typologie</strong> : T2 — 1 chambre</li>
-                <li><strong>Étage</strong> : 1ᵉʳ — R+1</li>
-                <li><strong>Vue</strong> : place Nationale</li>
-                <li><strong>Séjour</strong> : 15,50 m²</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Proposé par</strong> : l'Agence des Remparts</li>
-                <li><strong>Prix</strong> : 350 000 € FAI</li>
-              </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-romarin.png" alt="Plan de l'appartement Romarin — R+1">
-                <img src="assets/img/sade/ambiance/ambiance-romarin.jpg" alt="Planche d'ambiance — Appartement Romarin">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
-            </template>
-          </article>
-
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="T2"
-            data-budget="inf-400k" data-surface="inf-40" data-ref="JDS-LAVANDE">
-            <div class="lot-card__media">
-              <span class="lot-card__floor">R+1</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-lavande.png" alt="Plan de l'appartement Lavande — R+1 · Les Jardins de Sade" loading="lazy">
-            </div>
-            <div class="lot-card__body">
-              <span class="lot-card__type">T2 · 1 chambre · terrasse</span>
-              <h3 class="lot-card__title">Appartement Lavande — 1ᵉʳ étage</h3>
-              <ul class="lot-card__specs">
-                <li>27,80 m² + terrasse</li>
-                <li>Sud/Ouest · vue sur jardin</li>
-                <li>Antibes — Vieil Antibes</li>
-              </ul>
-              <p class="lot-card__price">370 000 € <small>FAI</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
-            </div>
-            <template class="lot-detail">
-              <p class="lot-detail__intro" data-i18n="lot.jds.lavande.intro">Appartement Lavande — Provence contemporaine aux tonalités douces. T2 au 1ᵉʳ étage des Jardins de Sade, exposé Sud et Ouest avec terrasse de 5,20 m² et vue sur jardin : séjour lumineux de 15,95 m², chambre au calme.</p>
-              <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 27,80 m²</li>
-                <li><strong>Typologie</strong> : T2 — 1 chambre</li>
-                <li><strong>Étage</strong> : 1ᵉʳ — R+1</li>
-                <li><strong>Exposition</strong> : Sud et Ouest — vue sur jardin</li>
-                <li><strong>Extérieur</strong> : terrasse de 5,20 m²</li>
-                <li><strong>Séjour</strong> : 15,95 m²</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Proposé par</strong> : l'Agence des Remparts</li>
-                <li><strong>Prix</strong> : 370 000 € FAI</li>
-              </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-lavande.png" alt="Plan de l'appartement Lavande — R+1">
-                <img src="assets/img/sade/ambiance/ambiance-lavande.jpg" alt="Planche d'ambiance — Appartement Lavande">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
-            </template>
-          </article>
-
-
-          <!-- ============== JARDINS DE SADE — R+2 ============== -->
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="T2"
-            data-budget="inf-400k" data-surface="inf-40" data-ref="JDS-THYM">
-            <div class="lot-card__media">
               <span class="lot-card__floor">R+2</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-thym.png" alt="Plan de l'appartement Thym — R+2 · Les Jardins de Sade" loading="lazy">
+              <span class="lot-card__tag" data-i18n="media.tag.3d">Vue 3D</span>
+              <img src="assets/img/sade/3d/thym-salon-800.webp"
+                   srcset="assets/img/sade/3d/thym-salon-800.webp 800w, assets/img/sade/3d/thym-salon-1200.webp 1200w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="800" height="597"
+                   alt="Vue 3D — salon de l&#x27;appartement Thym, Jardins de Sade" data-i18n-alt="lot.thym.cardalt"
+                   loading="eager" fetchpriority="high" decoding="async">
             </div>
             <div class="lot-card__body">
-              <span class="lot-card__type">T2 · 1 chambre</span>
-              <h3 class="lot-card__title">Appartement Thym — 2ᵉ étage</h3>
+              <h3 class="lot-card__title"><a href="appartement-thym.html" class="lot-card__link">Appartement Thym</a></h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="lot.thym.typeline">T2 · 1 chambre · 2ᵉ étage</span>
               <ul class="lot-card__specs">
-                <li>29,85 m²</li>
-                <li>Vue sur la place Nationale</li>
-                <li>Antibes — Vieil Antibes</li>
+                <li data-i18n="lot.thym.surfline">29,85 m²</li>
+                <li data-i18n="spec.vue.place">Vue sur la place Nationale</li>
               </ul>
-              <p class="lot-card__price">365 000 € <small>FAI</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
+              <p class="lot-card__price"><span data-i18n="lot.thym.price">365 000 €</span> <small data-i18n="price.fai">FAI</small></p>
+              <a href="contact.html?ref=JDS-THYM" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.cta.dossier">Demander le dossier</a>
             </div>
             <template class="lot-detail">
               <p class="lot-detail__intro" data-i18n="lot.jds.thym.intro">Appartement Thym — ambiance méditerranéenne chaleureuse. T2 au 2ᵉ étage des Jardins de Sade : séjour de 14,65 m², chambre de près de 10 m², matériaux naturels et lumière du Sud.</p>
               <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 29,85 m²</li>
-                <li><strong>Typologie</strong> : T2 — 1 chambre</li>
-                <li><strong>Étage</strong> : 2ᵉ — R+2</li>
-                <li><strong>Vue</strong> : place Nationale</li>
-                <li><strong>Séjour</strong> : 14,65 m²</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Proposé par</strong> : l'Agence des Remparts</li>
-                <li><strong>Prix</strong> : 365 000 € FAI</li>
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.thym.surfline">29,85 m²</span></li>
+                <li><strong data-i18n="fiche.feat.surfplan">Surface plans APS ind. D</strong><span>29,35 m²</span></li>
+                <li><strong data-i18n="fiche.feat.typo">Typologie</strong><span data-i18n="lot.thym.typo">T2 — 1 chambre</span></li>
+                <li><strong data-i18n="fiche.feat.floor">Étage</strong><span data-i18n="feat.floor.r2">2ᵉ — R+2</span></li>
+                <li><strong data-i18n="fiche.feat.view">Vue</strong><span>place Nationale</span></li>
+                <li><strong data-i18n="fiche.feat.sejour">Séjour</strong><span>14,65 m²</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.agency">Proposé par</strong><span>l'Agence des Remparts</span></li>
+                <li><strong data-i18n="fiche.feat.price">Prix</strong><span><span data-i18n="lot.thym.price">365 000 €</span> <span data-i18n="price.fai">FAI</span></span></li>
               </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-thym.png" alt="Plan de l'appartement Thym — R+2">
-                <img src="assets/img/sade/ambiance/ambiance-thym.jpg" alt="Planche d'ambiance — Appartement Thym">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
             </template>
           </article>
 
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="T2"
-            data-budget="inf-400k" data-surface="inf-40" data-ref="JDS-MYRTE">
-            <div class="lot-card__media">
+          <!-- MYRTE -->
+          <article class="lot-card reveal" data-ref="JDS-MYRTE"
+            data-type="T2" data-budget="inf-400k" data-surface="inf-40">
+            <div class="lot-card__media lot-card__media--photo">
               <span class="lot-card__floor">R+2</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-myrte.png" alt="Plan de l'appartement Myrte — R+2 · Les Jardins de Sade" loading="lazy">
+              <span class="lot-card__tag" data-i18n="media.tag.3d">Vue 3D</span>
+              <img src="assets/img/sade/3d/myrte-sejour-800.webp"
+                   srcset="assets/img/sade/3d/myrte-sejour-800.webp 800w, assets/img/sade/3d/myrte-sejour-896.webp 896w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="800" height="1071"
+                   alt="Vue 3D — séjour et coin repas de l&#x27;appartement Myrte, Jardins de Sade" data-i18n-alt="lot.myrte.cardalt"
+                   loading="lazy" decoding="async">
             </div>
             <div class="lot-card__body">
-              <span class="lot-card__type">T2 · 1 chambre · terrasse</span>
-              <h3 class="lot-card__title">Appartement Myrte — 2ᵉ étage</h3>
+              <h3 class="lot-card__title"><a href="appartement-myrte.html" class="lot-card__link">Appartement Myrte</a></h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="lot.myrte.typeline">T2 · 1 chambre · terrasse · 2ᵉ étage</span>
               <ul class="lot-card__specs">
-                <li>27,95 m² + terrasse</li>
-                <li>Sud/Ouest · vue sur jardin</li>
-                <li>Antibes — Vieil Antibes</li>
+                <li data-i18n="lot.myrte.surfline">27,95 m² + terrasse</li>
+                <li data-i18n="spec.vue.jardin">Sud/Ouest · vue sur jardin</li>
               </ul>
-              <p class="lot-card__price">395 000 € <small>FAI</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
+              <p class="lot-card__price"><span data-i18n="lot.myrte.price">395 000 €</span> <small data-i18n="price.fai">FAI</small></p>
+              <a href="contact.html?ref=JDS-MYRTE" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.cta.dossier">Demander le dossier</a>
             </div>
             <template class="lot-detail">
               <p class="lot-detail__intro" data-i18n="lot.jds.myrte.intro">Appartement Myrte — inspiration méditerranéenne, tons frais et naturels. T2 au 2ᵉ étage des Jardins de Sade, exposé Sud et Ouest avec terrasse de 5,20 m² et vue sur jardin : séjour de 15,30 m², chambre lumineuse.</p>
               <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 27,95 m²</li>
-                <li><strong>Typologie</strong> : T2 — 1 chambre</li>
-                <li><strong>Étage</strong> : 2ᵉ — R+2</li>
-                <li><strong>Exposition</strong> : Sud et Ouest — vue sur jardin</li>
-                <li><strong>Extérieur</strong> : terrasse de 5,20 m²</li>
-                <li><strong>Séjour</strong> : 15,30 m²</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Proposé par</strong> : l'Agence des Remparts</li>
-                <li><strong>Prix</strong> : 395 000 € FAI</li>
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.myrte.surfline">27,95 m² + terrasse</span></li>
+                <li><strong data-i18n="fiche.feat.surfplan">Surface plans APS ind. D</strong><span>27,30 m² <span data-i18n="feat.excl.terr">(hors terrasse)</span></span></li>
+                <li><strong data-i18n="fiche.feat.typo">Typologie</strong><span data-i18n="lot.myrte.typo">T2 — 1 chambre</span></li>
+                <li><strong data-i18n="fiche.feat.floor">Étage</strong><span data-i18n="feat.floor.r2">2ᵉ — R+2</span></li>
+                <li><strong data-i18n="fiche.feat.expo">Exposition</strong><span data-i18n="feat.expo.so">Sud et Ouest — vue sur jardin</span></li>
+                <li><strong data-i18n="fiche.feat.outdoor">Extérieur</strong><span data-i18n="feat.terr">terrasse de 5,20 m²</span></li>
+                <li><strong data-i18n="fiche.feat.sejour">Séjour</strong><span>15,30 m²</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.agency">Proposé par</strong><span>l'Agence des Remparts</span></li>
+                <li><strong data-i18n="fiche.feat.price">Prix</strong><span><span data-i18n="lot.myrte.price">395 000 €</span> <span data-i18n="price.fai">FAI</span></span></li>
               </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-myrte.png" alt="Plan de l'appartement Myrte — R+2">
-                <img src="assets/img/sade/ambiance/ambiance-myrte.jpg" alt="Planche d'ambiance — Appartement Myrte">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
             </template>
           </article>
 
-
-          <!-- ============== JARDINS DE SADE — R+3 ============== -->
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="T4"
-            data-budget="sup-1m" data-surface="70-100" data-ref="JDS-FIGUIER">
-            <div class="lot-card__media">
+          <!-- FIGUIER -->
+          <article class="lot-card reveal" data-ref="JDS-FIGUIER"
+            data-type="T4" data-budget="sup-1m" data-surface="70-100">
+            <div class="lot-card__media lot-card__media--photo">
               <span class="lot-card__floor">R+3</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-figuier.png" alt="Plan de l'appartement Figuier — R+3 · Les Jardins de Sade" loading="lazy">
+              <span class="lot-card__tag" data-i18n="media.tag.3d">Vue 3D</span>
+              <img src="assets/img/sade/3d/figuier-salon-800.webp"
+                   srcset="assets/img/sade/3d/figuier-salon-800.webp 800w, assets/img/sade/3d/figuier-salon-1200.webp 1200w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="800" height="597"
+                   alt="Vue 3D — séjour et salle à manger de l&#x27;appartement Figuier, Jardins de Sade" data-i18n-alt="lot.figuier.cardalt"
+                   loading="lazy" decoding="async">
             </div>
             <div class="lot-card__body">
-              <span class="lot-card__type">T4 · 3 chambres · 3 salles d'eau</span>
-              <h3 class="lot-card__title">Appartement Figuier — 3ᵉ étage</h3>
+              <h3 class="lot-card__title"><a href="appartement-figuier.html" class="lot-card__link">Appartement Figuier</a></h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="lot.figuier.typeline">T4 · 3 chambres · 3 salles d'eau · 3ᵉ étage</span>
               <ul class="lot-card__specs">
-                <li>89,85 m²</li>
-                <li>Sud · vue sur jardin</li>
-                <li>Antibes — Vieil Antibes</li>
+                <li data-i18n="lot.figuier.surfline">89,85 m²</li>
+                <li data-i18n="spec.vue.jardin.sud">Sud · vue sur jardin</li>
               </ul>
-              <p class="lot-card__price">1 095 000 € <small>FAI</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
+              <p class="lot-card__price"><span data-i18n="lot.figuier.price">1 095 000 €</span> <small data-i18n="price.fai">FAI</small></p>
+              <a href="contact.html?ref=JDS-FIGUIER" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.cta.dossier">Demander le dossier</a>
             </div>
             <template class="lot-detail">
               <p class="lot-detail__intro" data-i18n="lot.jds.figuier.intro">Appartement Figuier — ambiance méditerranéenne aux tons terreux. Vaste T4 au 3ᵉ étage des Jardins de Sade : séjour de 39 m², trois chambres avec leurs salles d'eau, vues sur les toits du Vieil Antibes.</p>
               <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 89,85 m²</li>
-                <li><strong>Typologie</strong> : T4 — 3 chambres, 3 salles d'eau</li>
-                <li><strong>Étage</strong> : 3ᵉ — R+3</li>
-                <li><strong>Exposition</strong> : Sud — vue sur jardin</li>
-                <li><strong>Séjour</strong> : 39,20 m²</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Proposé par</strong> : l'Agence des Remparts</li>
-                <li><strong>Prix</strong> : 1 095 000 € FAI</li>
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.figuier.surfline">89,85 m²</span></li>
+                <li><strong data-i18n="fiche.feat.surfplan">Surface plans APS ind. D</strong><span>88,10 m²</span></li>
+                <li><strong data-i18n="fiche.feat.typo">Typologie</strong><span data-i18n="lot.figuier.typo">T4 — 3 chambres, 3 salles d'eau</span></li>
+                <li><strong data-i18n="fiche.feat.floor">Étage</strong><span data-i18n="feat.floor.r3">3ᵉ — R+3</span></li>
+                <li><strong data-i18n="fiche.feat.expo">Exposition</strong><span data-i18n="feat.expo.sud">Sud — vue sur jardin</span></li>
+                <li><strong data-i18n="fiche.feat.sejour">Séjour</strong><span>39,20 m²</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.agency">Proposé par</strong><span>l'Agence des Remparts</span></li>
+                <li><strong data-i18n="fiche.feat.price">Prix</strong><span><span data-i18n="lot.figuier.price">1 095 000 €</span> <span data-i18n="price.fai">FAI</span></span></li>
               </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-figuier.png" alt="Plan de l'appartement Figuier — R+3">
-                <img src="assets/img/sade/ambiance/ambiance-figuier.jpg" alt="Planche d'ambiance — Appartement Figuier">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
             </template>
           </article>
 
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="T3"
-            data-budget="400k-700k" data-surface="40-70" data-ref="JDS-JASMIN">
-            <div class="lot-card__media">
+          <!-- JASMIN -->
+          <article class="lot-card reveal" data-ref="JDS-JASMIN"
+            data-type="T3" data-budget="400k-700k" data-surface="40-70">
+            <div class="lot-card__media lot-card__media--photo">
               <span class="lot-card__floor">R+3</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-jasmin.png" alt="Plan de l'appartement Jasmin — R+3 · Les Jardins de Sade" loading="lazy">
+              <span class="lot-card__tag" data-i18n="media.tag.3d">Vue 3D</span>
+              <img src="assets/img/sade/3d/jasmin-sejour-800.webp"
+                   srcset="assets/img/sade/3d/jasmin-sejour-800.webp 800w, assets/img/sade/3d/jasmin-sejour-1376.webp 1376w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="800" height="447"
+                   alt="Vue 3D — séjour ouvert sur la cuisine de l&#x27;appartement Jasmin, Jardins de Sade" data-i18n-alt="lot.jasmin.cardalt"
+                   loading="lazy" decoding="async">
             </div>
             <div class="lot-card__body">
-              <span class="lot-card__type">T3 · 2 chambres · 2 salles d'eau</span>
-              <h3 class="lot-card__title">Appartement Jasmin — 3ᵉ étage</h3>
+              <h3 class="lot-card__title"><a href="appartement-jasmin.html" class="lot-card__link">Appartement Jasmin</a></h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="lot.jasmin.typeline">T3 · 2 chambres · 2 salles d'eau · 3ᵉ étage</span>
               <ul class="lot-card__specs">
-                <li>45,25 m²</li>
-                <li>Vue sur la place Nationale</li>
-                <li>Antibes — Vieil Antibes</li>
+                <li data-i18n="lot.jasmin.surfline">45,25 m²</li>
+                <li data-i18n="spec.vue.place">Vue sur la place Nationale</li>
               </ul>
-              <p class="lot-card__price">535 000 € <small>FAI</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
+              <p class="lot-card__price"><span data-i18n="lot.jasmin.price">535 000 €</span> <small data-i18n="price.fai">FAI</small></p>
+              <a href="contact.html?ref=JDS-JASMIN" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.cta.dossier">Demander le dossier</a>
             </div>
             <template class="lot-detail">
               <p class="lot-detail__intro" data-i18n="lot.jds.jasmin.intro">Appartement Jasmin — Provence contemporaine, douceur et clarté. T3 au 3ᵉ étage des Jardins de Sade : deux chambres avec leurs salles d'eau, vues sur les toits du Vieil Antibes.</p>
               <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 45,25 m²</li>
-                <li><strong>Typologie</strong> : T3 — 2 chambres, 2 salles d'eau</li>
-                <li><strong>Étage</strong> : 3ᵉ — R+3</li>
-                <li><strong>Vue</strong> : place Nationale</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Proposé par</strong> : l'Agence des Remparts</li>
-                <li><strong>Prix</strong> : 535 000 € FAI</li>
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.jasmin.surfline">45,25 m²</span></li>
+                <li><strong data-i18n="fiche.feat.surfplan">Surface plans APS ind. D</strong><span>43,80 m²</span></li>
+                <li><strong data-i18n="fiche.feat.typo">Typologie</strong><span data-i18n="lot.jasmin.typo">T3 — 2 chambres, 2 salles d'eau</span></li>
+                <li><strong data-i18n="fiche.feat.floor">Étage</strong><span data-i18n="feat.floor.r3">3ᵉ — R+3</span></li>
+                <li><strong data-i18n="fiche.feat.view">Vue</strong><span>place Nationale</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.agency">Proposé par</strong><span>l'Agence des Remparts</span></li>
+                <li><strong data-i18n="fiche.feat.price">Prix</strong><span><span data-i18n="lot.jasmin.price">535 000 €</span> <span data-i18n="price.fai">FAI</span></span></li>
               </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-jasmin.png" alt="Plan de l'appartement Jasmin — R+3">
-                <img src="assets/img/sade/ambiance/ambiance-jasmin.jpg" alt="Planche d'ambiance — Appartement Jasmin">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
             </template>
           </article>
 
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="T3"
-            data-budget="400k-700k" data-surface="40-70" data-ref="JDS-EUCALYPTUS">
-            <div class="lot-card__media">
+          <!-- EUCALYPTUS -->
+          <article class="lot-card reveal" data-ref="JDS-EUCALYPTUS"
+            data-type="T3" data-budget="400k-700k" data-surface="40-70">
+            <div class="lot-card__media lot-card__media--photo">
               <span class="lot-card__floor">R+3 · Duplex</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-eucalyptus.png" alt="Plan de l'appartement Eucalyptus — duplex R+3 avec mezzanine · Les Jardins de Sade" loading="lazy">
+              <span class="lot-card__tag" data-i18n="media.tag.3d">Vue 3D</span>
+              <img src="assets/img/sade/3d/eucalyptus-salon-800.webp"
+                   srcset="assets/img/sade/3d/eucalyptus-salon-800.webp 800w, assets/img/sade/3d/eucalyptus-salon-1152.webp 1152w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="800" height="644"
+                   alt="Vue 3D — salon de l&#x27;appartement Eucalyptus avec vue sur les toits, Jardins de Sade" data-i18n-alt="lot.eucalyptus.cardalt"
+                   loading="lazy" decoding="async">
             </div>
             <div class="lot-card__body">
-              <span class="lot-card__type">T3 duplex · 2 chambres · terrasse</span>
-              <h3 class="lot-card__title">Appartement Eucalyptus — 3ᵉ étage duplex</h3>
+              <h3 class="lot-card__title"><a href="appartement-eucalyptus.html" class="lot-card__link">Appartement Eucalyptus</a></h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="lot.eucalyptus.typeline">T3 duplex · 2 chambres · terrasse · 3ᵉ étage</span>
               <ul class="lot-card__specs">
-                <li>47,80 m² + terrasse</li>
-                <li>Sud/Ouest · vue sur jardin</li>
-                <li>Antibes — Vieil Antibes</li>
+                <li data-i18n="lot.eucalyptus.surfline">47,80 m² + terrasse</li>
+                <li data-i18n="spec.vue.jardin">Sud/Ouest · vue sur jardin</li>
               </ul>
-              <p class="lot-card__price">595 000 € <small>FAI</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
+              <p class="lot-card__price"><span data-i18n="lot.eucalyptus.price">595 000 €</span> <small data-i18n="price.fai">FAI</small></p>
+              <a href="contact.html?ref=JDS-EUCALYPTUS" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.cta.dossier">Demander le dossier</a>
             </div>
             <template class="lot-detail">
               <p class="lot-detail__intro" data-i18n="lot.jds.eucalyptus.intro">Appartement Eucalyptus — Provence contemporaine sous les toits. T3 duplex au 3ᵉ étage des Jardins de Sade, exposé Sud et Ouest avec terrasse de 5,20 m² et vue sur jardin : chambre en mezzanine de 15,55 m², atmosphère cosy et lumineuse.</p>
               <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 47,80 m²</li>
-                <li><strong>Typologie</strong> : T3 duplex — 2 chambres, dont 1 en mezzanine</li>
-                <li><strong>Étage</strong> : 3ᵉ — R+3 avec mezzanine</li>
-                <li><strong>Exposition</strong> : Sud et Ouest — vue sur jardin</li>
-                <li><strong>Extérieur</strong> : terrasse de 5,20 m²</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Proposé par</strong> : l'Agence des Remparts</li>
-                <li><strong>Prix</strong> : 595 000 € FAI</li>
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.eucalyptus.surfline">47,80 m² + terrasse</span></li>
+                <li><strong data-i18n="fiche.feat.surfplan">Surface plans APS ind. D</strong><span>45,60 m² <span data-i18n="feat.excl.terr">(hors terrasse)</span></span></li>
+                <li><strong data-i18n="fiche.feat.typo">Typologie</strong><span data-i18n="lot.eucalyptus.typo">T3 duplex — 2 chambres, dont 1 en mezzanine</span></li>
+                <li><strong data-i18n="fiche.feat.floor">Étage</strong><span data-i18n="feat.floor.r3mezz">3ᵉ — R+3 avec mezzanine</span></li>
+                <li><strong data-i18n="fiche.feat.expo">Exposition</strong><span data-i18n="feat.expo.so">Sud et Ouest — vue sur jardin</span></li>
+                <li><strong data-i18n="fiche.feat.outdoor">Extérieur</strong><span data-i18n="feat.terr">terrasse de 5,20 m²</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.agency">Proposé par</strong><span>l'Agence des Remparts</span></li>
+                <li><strong data-i18n="fiche.feat.price">Prix</strong><span><span data-i18n="lot.eucalyptus.price">595 000 €</span> <span data-i18n="price.fai">FAI</span></span></li>
               </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-eucalyptus.png" alt="Plan de l'appartement Eucalyptus — duplex R+3 et mezzanine">
-                <img src="assets/img/sade/ambiance/ambiance-eucalyptus.jpg" alt="Planche d'ambiance — Appartement Eucalyptus">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
             </template>
           </article>
 
-          <!-- ============== JARDINS DE SADE — COMMERCES À LOUER ============== -->
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="commerce"
-            data-budget="" data-surface="40-70" data-ref="JDS-COM-1">
-            <div class="lot-card__media">
-              <span class="lot-card__floor">RDC</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-commerce-1.png" alt="Plan du Commerce 1 — rez-de-chaussée · Les Jardins de Sade" loading="lazy">
+          <!-- ============== SOUS OFFRE ============== -->
+
+          <!-- CYPRÈS — nouvelles vues 3D -->
+          <article class="lot-card reveal" data-ref="JDS-CYPRES"
+            data-type="T3" data-budget="700k-1m" data-surface="70-100">
+            <div class="lot-card__media lot-card__media--photo">
+              <span class="lot-card__floor">R+1</span>
+              <span class="lot-card__tag" data-i18n="media.tag.3d">Vue 3D</span>
+              <img src="assets/img/sade/3d/cypres-sejour-800.webp"
+                   srcset="assets/img/sade/3d/cypres-sejour-800.webp 800w, assets/img/sade/3d/cypres-sejour-1376.webp 1376w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="800" height="447"
+                   alt="Vue 3D — séjour et salle à manger de l&#x27;appartement Cyprès, Jardins de Sade" data-i18n-alt="lot.cypres.cardalt"
+                   loading="lazy" decoding="async">
             </div>
             <div class="lot-card__body">
-              <span class="lot-card__type" data-i18n="stock.com.type">Commerce · À louer</span>
-              <h3 class="lot-card__title">Commerce 1 — rez-de-chaussée</h3>
+              <h3 class="lot-card__title"><a href="appartement-cypres.html" class="lot-card__link">Appartement Cyprès</a></h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="lot.cypres.typeline">T3 · 2 chambres · 2 salles d'eau · 1ᵉʳ étage</span>
               <ul class="lot-card__specs">
-                <li>43,70 m² + réserve 45,60 m²</li>
-                <li>Antibes — Vieil Antibes</li>
+                <li data-i18n="lot.cypres.surfline">74,90 m²</li>
+                <li data-i18n="spec.vue.jardin.sud">Sud · vue sur jardin</li>
               </ul>
-              <p class="lot-card__price">45 000 € / an <small data-i18n="stock.com1.month">soit 3 750 € / mois</small></p>
-              <p class="lot-card__status lot-card__status--reserved" data-i18n="stock.com.resa">En cours de réservation</p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
+              <p class="lot-card__price"><span data-i18n="lot.cypres.price">890 000 €</span> <small data-i18n="price.fai">FAI</small></p>
+              <a href="contact.html?ref=JDS-CYPRES" class="btn btn--outline btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.cta.renseigner">Me renseigner sur ce bien</a>
+            </div>
+            <template class="lot-detail">
+              <p class="lot-detail__intro" data-i18n="lot.jds.cypres.intro">Appartement Cyprès — Provence contemporaine, élégance naturelle. Vaste T3 au 1ᵉʳ étage des Jardins de Sade : séjour de 35 m², deux chambres avec leurs salles d'eau, tonalités minérales et bois chaleureux.</p>
+              <ul class="lot-detail__features">
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.cypres.surfline">74,90 m²</span></li>
+                <li><strong data-i18n="fiche.feat.surfplan">Surface plans APS ind. D</strong><span>74,70 m²</span></li>
+                <li><strong data-i18n="fiche.feat.typo">Typologie</strong><span data-i18n="lot.cypres.typo">T3 — 2 chambres, 2 salles d'eau</span></li>
+                <li><strong data-i18n="fiche.feat.floor">Étage</strong><span data-i18n="feat.floor.r1">1ᵉʳ — R+1</span></li>
+                <li><strong data-i18n="fiche.feat.expo">Exposition</strong><span data-i18n="feat.expo.sud">Sud — vue sur jardin</span></li>
+                <li><strong data-i18n="fiche.feat.sejour">Séjour</strong><span>35,20 m²</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.agency">Proposé par</strong><span>l'Agence des Remparts</span></li>
+                <li><strong data-i18n="fiche.feat.price">Prix</strong><span><span data-i18n="lot.cypres.price">890 000 €</span> <span data-i18n="price.fai">FAI</span></span></li>
+              </ul>
+            </template>
+          </article>
+
+          <!-- ROMARIN -->
+          <article class="lot-card reveal" data-ref="JDS-ROMARIN"
+            data-type="T2" data-budget="inf-400k" data-surface="inf-40">
+            <div class="lot-card__media lot-card__media--photo">
+              <span class="lot-card__floor">R+1</span>
+              <span class="lot-card__tag" data-i18n="media.tag.3d">Vue 3D</span>
+              <img src="assets/img/sade/3d/romarin-salon-800.webp"
+                   srcset="assets/img/sade/3d/romarin-salon-800.webp 800w, assets/img/sade/3d/romarin-salon-1445.webp 1445w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="800" height="602"
+                   alt="Vue 3D — séjour au mur de pierre de l&#x27;appartement Romarin, Jardins de Sade" data-i18n-alt="lot.romarin.cardalt"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="lot-card__body">
+              <h3 class="lot-card__title"><a href="appartement-romarin.html" class="lot-card__link">Appartement Romarin</a></h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="lot.romarin.typeline">T2 · 1 chambre · 1ᵉʳ étage</span>
+              <ul class="lot-card__specs">
+                <li data-i18n="lot.romarin.surfline">30,65 m²</li>
+                <li data-i18n="spec.vue.place">Vue sur la place Nationale</li>
+              </ul>
+              <p class="lot-card__price"><span data-i18n="lot.romarin.price">350 000 €</span> <small data-i18n="price.fai">FAI</small></p>
+              <a href="contact.html?ref=JDS-ROMARIN" class="btn btn--outline btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.cta.renseigner">Me renseigner sur ce bien</a>
+            </div>
+            <template class="lot-detail">
+              <p class="lot-detail__intro" data-i18n="lot.jds.romarin.intro">Appartement Romarin — esprit méditerranéen aux accents de garrigue. T2 au 1ᵉʳ étage des Jardins de Sade : séjour de 15,50 m², chambre paisible, matières naturelles et tonalités végétales.</p>
+              <ul class="lot-detail__features">
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.romarin.surfline">30,65 m²</span></li>
+                <li><strong data-i18n="fiche.feat.surfplan">Surface plans APS ind. D</strong><span>30,70 m²</span></li>
+                <li><strong data-i18n="fiche.feat.typo">Typologie</strong><span data-i18n="lot.romarin.typo">T2 — 1 chambre</span></li>
+                <li><strong data-i18n="fiche.feat.floor">Étage</strong><span data-i18n="feat.floor.r1">1ᵉʳ — R+1</span></li>
+                <li><strong data-i18n="fiche.feat.view">Vue</strong><span>place Nationale</span></li>
+                <li><strong data-i18n="fiche.feat.sejour">Séjour</strong><span>15,50 m²</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.agency">Proposé par</strong><span>l'Agence des Remparts</span></li>
+                <li><strong data-i18n="fiche.feat.price">Prix</strong><span><span data-i18n="lot.romarin.price">350 000 €</span> <span data-i18n="price.fai">FAI</span></span></li>
+              </ul>
+            </template>
+          </article>
+
+          <!-- LAVANDE -->
+          <article class="lot-card reveal" data-ref="JDS-LAVANDE"
+            data-type="T2" data-budget="inf-400k" data-surface="inf-40">
+            <div class="lot-card__media lot-card__media--photo">
+              <span class="lot-card__floor">R+1</span>
+              <span class="lot-card__tag" data-i18n="media.tag.3d">Vue 3D</span>
+              <img src="assets/img/sade/3d/lavande-sejour-v2-800.webp"
+                   srcset="assets/img/sade/3d/lavande-sejour-v2-800.webp 800w, assets/img/sade/3d/lavande-sejour-v2-1376.webp 1376w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="800" height="447"
+                   alt="Vue 3D — séjour avec coin repas et bibliothèque murale de l&#x27;appartement Lavande, Jardins de Sade" data-i18n-alt="lot.lavande.cardalt"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="lot-card__body">
+              <h3 class="lot-card__title"><a href="appartement-lavande.html" class="lot-card__link">Appartement Lavande</a></h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="lot.lavande.typeline">T2 · 1 chambre · terrasse · 1ᵉʳ étage</span>
+              <ul class="lot-card__specs">
+                <li data-i18n="lot.lavande.surfline">27,80 m² + terrasse</li>
+                <li data-i18n="spec.vue.jardin">Sud/Ouest · vue sur jardin</li>
+              </ul>
+              <p class="lot-card__price"><span data-i18n="lot.lavande.price">370 000 €</span> <small data-i18n="price.fai">FAI</small></p>
+              <a href="contact.html?ref=JDS-LAVANDE" class="btn btn--outline btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.cta.renseigner">Me renseigner sur ce bien</a>
+            </div>
+            <template class="lot-detail">
+              <p class="lot-detail__intro" data-i18n="lot.jds.lavande.intro">Appartement Lavande — Provence contemporaine aux tonalités douces. T2 au 1ᵉʳ étage des Jardins de Sade, exposé Sud et Ouest avec terrasse de 5,20 m² et vue sur jardin : séjour lumineux de 15,95 m², chambre au calme.</p>
+              <ul class="lot-detail__features">
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.lavande.surfline">27,80 m² + terrasse</span></li>
+                <li><strong data-i18n="fiche.feat.surfplan">Surface plans APS ind. D</strong><span>27,75 m² <span data-i18n="feat.excl.terr">(hors terrasse)</span></span></li>
+                <li><strong data-i18n="fiche.feat.typo">Typologie</strong><span data-i18n="lot.lavande.typo">T2 — 1 chambre</span></li>
+                <li><strong data-i18n="fiche.feat.floor">Étage</strong><span data-i18n="feat.floor.r1">1ᵉʳ — R+1</span></li>
+                <li><strong data-i18n="fiche.feat.expo">Exposition</strong><span data-i18n="feat.expo.so">Sud et Ouest — vue sur jardin</span></li>
+                <li><strong data-i18n="fiche.feat.outdoor">Extérieur</strong><span data-i18n="feat.terr">terrasse de 5,20 m²</span></li>
+                <li><strong data-i18n="fiche.feat.sejour">Séjour</strong><span>15,95 m²</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.agency">Proposé par</strong><span>l'Agence des Remparts</span></li>
+                <li><strong data-i18n="fiche.feat.price">Prix</strong><span><span data-i18n="lot.lavande.price">370 000 €</span> <span data-i18n="price.fai">FAI</span></span></li>
+              </ul>
+            </template>
+          </article>
+
+          <!-- ============== COMMERCES À LOUER ============== -->
+
+          <article class="lot-card reveal" data-ref="JDS-COM-1"
+            data-type="commerce" data-budget="" data-surface="40-70">
+            <div class="lot-card__media">
+              <span class="lot-card__floor">RDC</span>
+              <span class="lot-card__tag" data-i18n="media.tag.planonly">Plan</span>
+              <img src="assets/img/sade/plans/plan-commerce-1-1100.webp"
+                   srcset="assets/img/sade/plans/plan-commerce-1-1100.webp 1100w, assets/img/sade/plans/plan-commerce-1-2200.webp 2200w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="1100" height="778"
+                   alt="Plan du Commerce 1 — rez-de-chaussée des Jardins de Sade" data-i18n-alt="lot.com1.cardalt"
+                   loading="lazy" decoding="async">
+            </div>
+            <div class="lot-card__body">
+              <h3 class="lot-card__title">Commerce 1 — rez-de-chaussée</h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="stock.com.type">Commerce · À louer</span>
+              <ul class="lot-card__specs">
+                <li>43,70 m² + <span data-i18n="spec.reserve">réserve</span> 45,60 m²</li>
+              </ul>
+              <p class="lot-card__price"><span data-i18n="lot.com1.price">45 000 € / an</span> <small data-i18n="stock.com1.month">soit 3 750 € / mois</small></p>
+              <a href="contact.html?ref=JDS-COM-1" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.lot.cta">Demander une information</a>
             </div>
             <template class="lot-detail">
               <p class="lot-detail__intro" data-i18n="lot.jds.com1.intro">Local commercial en pied d'immeuble des Jardins de Sade : 43,70 m² en rez-de-chaussée, complétés d'une réserve de 45,60 m² en sous-sol. Location pure — les activités génératrices de nuisances sonores et/ou olfactives (bar, restauration…) sont exclues.</p>
               <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 43,70 m² en rez-de-chaussée</li>
-                <li><strong>Réserve</strong> : 45,60 m² en sous-sol</li>
-                <li><strong>Destination</strong> : location pure — activités nuisances sonores/olfactives exclues (bar, restauration…)</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Loyer</strong> : 45 000 € / an — soit 3 750 € / mois</li>
-                <li><strong>Statut</strong> : en cours de réservation</li>
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.com1.surfv">43,70 m² en rez-de-chaussée</span></li>
+                <li><strong data-i18n="fiche.feat.reserve">Réserve</strong><span data-i18n="lot.com1.reserve">45,60 m² en sous-sol</span></li>
+                <li><strong data-i18n="fiche.feat.dest">Destination</strong><span data-i18n="feat.com.dest.v">location pure — activités nuisances sonores/olfactives exclues (bar, restauration…)</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.rent">Loyer</strong><span><span data-i18n="lot.com1.price">45 000 € / an</span> — <span data-i18n="stock.com1.month">soit 3 750 € / mois</span></span></li>
               </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-commerce-1.png" alt="Plan du Commerce 1 — rez-de-chaussée">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
             </template>
           </article>
 
-          <article class="lot-card reveal"
-            data-operation="jardins-sade" data-type="commerce"
-            data-budget="" data-surface="70-100" data-ref="JDS-COM-2">
+          <article class="lot-card reveal" data-ref="JDS-COM-2"
+            data-type="commerce" data-budget="" data-surface="70-100">
             <div class="lot-card__media">
               <span class="lot-card__floor">RDC</span>
-              <span class="lot-card__op">Jardins de Sade</span>
-              <img src="assets/img/sade/plans/plan-commerce-2.png" alt="Plan du Commerce 2 — rez-de-chaussée · Les Jardins de Sade" loading="lazy">
+              <span class="lot-card__tag" data-i18n="media.tag.planonly">Plan</span>
+              <img src="assets/img/sade/plans/plan-commerce-2-1100.webp"
+                   srcset="assets/img/sade/plans/plan-commerce-2-1100.webp 1100w, assets/img/sade/plans/plan-commerce-2-2200.webp 2200w"
+                   sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 400px"
+                   width="1100" height="778"
+                   alt="Plan du Commerce 2 — rez-de-chaussée des Jardins de Sade" data-i18n-alt="lot.com2.cardalt"
+                   loading="lazy" decoding="async">
             </div>
             <div class="lot-card__body">
-              <span class="lot-card__type" data-i18n="stock.com.type">Commerce · À louer</span>
               <h3 class="lot-card__title">Commerce 2 — rez-de-chaussée</h3>
+              <p class="lot-card__statut" data-status-badge></p>
+              <span class="lot-card__type" data-i18n="stock.com.type">Commerce · À louer</span>
               <ul class="lot-card__specs">
-                <li>86,21 m² + réserve 99,55 m²</li>
-                <li>Antibes — Vieil Antibes</li>
+                <li>86,21 m² + <span data-i18n="spec.reserve">réserve</span> 99,55 m²</li>
               </ul>
-              <p class="lot-card__price">90 000 € / an <small data-i18n="stock.com2.month">soit 7 500 € / mois</small></p>
-              <a href="contact.html" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-i18n="stock.lot.cta">Demander une information</a>
+              <p class="lot-card__price"><span data-i18n="lot.com2.price">96 000 € / an</span> <small data-i18n="stock.com2.month">soit 8 000 € / mois</small></p>
+              <a href="contact.html?ref=JDS-COM-2" class="btn btn--primary btn--sm listing-cta lot-card__cta" data-cta data-i18n="stock.lot.cta">Demander une information</a>
             </div>
             <template class="lot-detail">
               <p class="lot-detail__intro" data-i18n="lot.jds.com2.intro">Vaste local commercial en pied d'immeuble des Jardins de Sade : 86,21 m² en rez-de-chaussée, complétés d'une réserve de 99,55 m² en sous-sol. Location pure — les activités génératrices de nuisances sonores et/ou olfactives (bar, restauration…) sont exclues.</p>
               <ul class="lot-detail__features">
-                <li><strong>Surface</strong> : 86,21 m² en rez-de-chaussée</li>
-                <li><strong>Réserve</strong> : 99,55 m² en sous-sol</li>
-                <li><strong>Destination</strong> : location pure — activités nuisances sonores/olfactives exclues (bar, restauration…)</li>
-                <li><strong>Programme</strong> : Les Jardins de Sade — 21/23 rue Sade</li>
-                <li><strong>Loyer</strong> : 90 000 € / an — soit 7 500 € / mois</li>
+                <li><strong data-i18n="fiche.feat.surface">Surface</strong><span data-i18n="lot.com2.surfv">86,21 m² en rez-de-chaussée</span></li>
+                <li><strong data-i18n="fiche.feat.reserve">Réserve</strong><span data-i18n="lot.com2.reserve">99,55 m² en sous-sol</span></li>
+                <li><strong data-i18n="fiche.feat.dest">Destination</strong><span data-i18n="feat.com.dest.v">location pure — activités nuisances sonores/olfactives exclues (bar, restauration…)</span></li>
+                <li><strong data-i18n="fiche.feat.program">Programme</strong><span>Les Jardins de Sade — 21/23 rue Sade</span></li>
+                <li><strong data-i18n="fiche.feat.rent">Loyer</strong><span><span data-i18n="lot.com2.price">96 000 € / an</span> — <span data-i18n="stock.com2.month">soit 8 000 € / mois</span></span></li>
               </ul>
-              <div class="lot-detail__photos">
-                <img src="assets/img/sade/plans/plan-commerce-2.png" alt="Plan du Commerce 2 — rez-de-chaussée">
-                <img src="assets/img/sade/render.png" alt="Rendu architectural des Jardins de Sade">
-                <img src="assets/img/sade/facade.jpg" alt="Façade existante 21/23 rue Sade">
-              </div>
             </template>
           </article>
 
@@ -600,7 +586,7 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__intro">
-          <span class="logo">Arthaud Développement<small data-i18n="logo.tagline">Promotion immobilière · Côte d'Azur</small></span>
+          <span class="logo">Arthaud Développement<small data-i18n="logo.tagline">Marchand de biens · Côte d'Azur</small></span>
           <p data-i18n="footer.intro">Réhabilitation patrimoniale d'immeubles d'exception entre le Vieil Antibes et la Côte d'Azur.</p>
         </div>
         <div>
@@ -634,6 +620,8 @@
     </div>
   </footer>
 
+  <script src="lots-data.js" defer></script>
+  <script src="translations.js" defer></script>
   <script src="i18n.js" defer></script>
   <script src="main.js" defer></script>
   <script src="consent.js" defer></script>

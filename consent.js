@@ -33,24 +33,34 @@
     catch (e) {}
   }
 
+  // Texte dans la langue de la page (translations.js via ADI18N), repli fran\u00e7ais.
+  function t(key, fallback) {
+    try {
+      var s = window.ADI18N && window.ADI18N.t(key);
+      return s || fallback;
+    } catch (e) { return fallback; }
+  }
+
   function buildBanner() {
     var banner = document.createElement('div');
     banner.className = 'cookie-consent';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-live', 'polite');
-    banner.setAttribute('aria-label', 'Consentement aux cookies');
+    banner.setAttribute('aria-label', t('consent.aria', 'Consentement aux cookies'));
 
     banner.innerHTML =
       '<div class="cookie-consent__inner">' +
-        '<p class="cookie-consent__text">' +
-          'Nous utilisons des cookies de mesure d\u2019audience et publicitaires afin ' +
-          'd\u2019am\u00e9liorer votre exp\u00e9rience et nos campagnes. Vous pouvez accepter ou refuser leur d\u00e9p\u00f4t.' +
-        '</p>' +
+        '<p class="cookie-consent__text"></p>' +
         '<div class="cookie-consent__actions">' +
-          '<button type="button" class="btn btn--sm btn--outline" data-consent-decline>Refuser</button>' +
-          '<button type="button" class="btn btn--sm btn--primary" data-consent-accept>Accepter</button>' +
+          '<button type="button" class="btn btn--sm btn--outline" data-consent-decline></button>' +
+          '<button type="button" class="btn btn--sm btn--primary" data-consent-accept></button>' +
         '</div>' +
       '</div>';
+
+    banner.querySelector('.cookie-consent__text').textContent =
+      t('consent.text', 'Nous utilisons des cookies de mesure d\u2019audience et publicitaires afin d\u2019am\u00e9liorer votre exp\u00e9rience et nos campagnes. Vous pouvez accepter ou refuser leur d\u00e9p\u00f4t.');
+    banner.querySelector('[data-consent-decline]').textContent = t('consent.refuse', 'Refuser');
+    banner.querySelector('[data-consent-accept]').textContent = t('consent.accept', 'Accepter');
 
     return banner;
   }

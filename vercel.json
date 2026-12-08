@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "arthaud-developpement.fr" }],
+      "destination": "https://www.arthaud-developpement.fr/:path",
+      "permanent": true
+    }
+  ]
+}

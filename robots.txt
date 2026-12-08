@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arthaud-developpement.fr/sitemap.xml
+Sitemap: https://www.arthaud-developpement.fr/sitemap.xml

@@ -22,3 +22,4 @@ node_modules/
 
 # Dossier source brut (photos/vidéos originales non utilisées par le site)
 Site/
+.env*
